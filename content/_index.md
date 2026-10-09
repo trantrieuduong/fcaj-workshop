@@ -26,7 +26,7 @@ chapter: false
 
 &emsp; **Internship Duration:** From 01/10/2026 to 01/01/2027
 
-<img src="/images/avatar.jpg" alt="My profile picture" width="150" />
+{{< img src="images/avatar.jpg" alt="My profile picture" width="150" >}}
 
 ### Report Content
 
