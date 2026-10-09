@@ -23,7 +23,7 @@ jobs:
           extended: true
 
       - name: Build website
-        run: hugo --minify --baseURL "https://trantrieuduong.github.io/fcj-workshop/"
+        run: hugo --minify --baseURL "https://fcj.trantrieuduong.online/"
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
@@ -32,3 +32,4 @@ jobs:
           publish_dir: ./public
           publish_branch: gh-pages # <- đảm bảo đúng tên nhánh bạn dùng để deploy
           force_orphan: true # <- đảm bảo xóa lịch sử cũ ở nhánh gh-pages (giảm lỗi)
+          cname: fcj.trantrieuduong.online
