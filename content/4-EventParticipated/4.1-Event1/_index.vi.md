@@ -1,123 +1,74 @@
 ---
 title: "Event 1"
-date: 2024-01-01
+date: 2026-09-26
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
 
-
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+# Bài thu hoạch “CMC GLOBAL x VIETAWS - THE THINKING BEHIND BUILDING THE BOT”
 
 ### Mục Đích Của Sự Kiện
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+- Chia sẻ kiến thức chuyên sâu về AI Agent
+- Chia sẻ, giải quyết các bài toán thực tế cho doanh nghiệp
+- Kết nối cộng đồng công nghệ
 
 ### Danh Sách Diễn Giả
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+- **Bùi Nhật Trường** - Technical Leader, CMC Global
+- **Nguyễn Gia Hưng** - Head of Solutions Architect, Amazon Web Services
 
 ### Nội Dung Nổi Bật
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+#### Sự dịch chuyển từ Chatbot truyền thống sang AI Agent
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+- Hạn chế của công cụ cũ: Các chatbot truyền thống chỉ hoạt động như một công cụ hỗ trợ bị động, phản hồi dựa trên kịch bản có sẵn.
+- Khái niệm Agentic AI: Bước chuyển dịch công nghệ biến AI trở thành "người đồng đội" thực thụ.
+- 4 năng lực cốt lõi: Khả năng hiểu bối cảnh sâu, ghi nhớ thông tin lịch sử, tự đưa ra quyết định dựa trên dữ liệu và chủ động hành động.
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+#### Thách thức kỹ thuật và bài toán thuật toán
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+- Tư duy xây dựng cấu trúc bot: Cách thiết kế và giải mã luồng suy nghĩ, vận hành thực tế của một RAG Chatbot hoặc Agent hệ thống.
+- Độ phức tạp thuật toán: Xử lý các bài toán logic chuyên sâu phía sau để đảm bảo hệ thống phản hồi chính xác, tối ưu hiệu suất.
+- Thử thách thực tế (Hands-on challenge): Hoạt động tương tác trực tiếp giúp các lập trình viên thực hành decode (giải mã) cách thức hoạt động và tư duy của bot.
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+#### Mức độ trao quyền cho AI (AI Empowerment) trong Doanh nghiệp
 
-#### Domain-Driven Design (DDD)
+- Ranh giới quyền hạn: Xác định mức độ "trao quyền" hợp lý để AI tự chủ động xử lý công việc mà không vượt quá tầm kiểm soát.
+- Góc nhìn lập trình thực chiến: Đối mặt với các thách thức cụ thể khi tích hợp AI Agent vào quy trình phát triển phần mềm hàng ngày.
+- Ứng dụng vận hành: Đo lường và đánh giá hiệu quả thực tế của các giải pháp tự động hóa bằng AI đối với bài toán kinh doanh của doanh nghiệp.
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+#### Cơ hội nghề nghiệp và Xu hướng Công nghệ mới
 
-#### Event-Driven Architecture
-
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
-
-#### Amazon Q Developer
-
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+- Định hướng kỹ sư phần mềm: Cách các lập trình viên thích ứng và đón đầu làn sóng Generative AI & AI Agent.
+- Tư vấn và Phỏng vấn trực tiếp: Hoạt động kết nối định hướng nhân sự từ đại diện tuyển dụng CMC Global ngay tại sự kiện.
 
 ### Những Gì Học Được
 
-#### Tư Duy Thiết Kế
-
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
-
 #### Kiến Trúc Kỹ Thuật
 
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
+- Mô hình RAG (Retrieval-Augmented Generation): Kỹ thuật cốt lõi giúp bot truy xuất dữ liệu chính xác từ kho tri thức doanh nghiệp.
+- Sử dụng Agentic AI Workflow thay vì các luồng điều hướng tĩnh (Rule-based) truyền thống.
+- Memory & Context Management: Quản lý bộ nhớ ngắn hạn và dài hạn để giữ ngữ cảnh hội thoại mượt mà.
+- Decision-making logic: Cơ chế phân rã mục tiêu lớn thành các tác vụ nhỏ (Task Decomposition) để xử lý tuần tự.
 
 #### Chiến Lược Hiện Đại Hóa
 
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+- AI-First Mindset: Dịch chuyển tư duy phát triển từ xây dựng phần mềm đóng gói sang hệ thống tự vận hành linh hoạt.
+- Ranh giới kiểm soát (Guardrails): Thiết lập bộ quy tắc an toàn bảo mật để giám sát và giới hạn quyền hạn của Bot.
+- ROI & Hiệu suất vận hành: Đo lường giá trị thực tế dựa trên mức độ giảm tải tác vụ lặp đi lặp lại cho nhân sự.
 
 ### Ứng Dụng Vào Công Việc
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+- Ứng dụng RAG Chatbot: Xây dựng giải pháp tra cứu tài liệu nội bộ tự động cho dự án hiện tại của doanh nghiệp.
+- Nâng cấp tư duy kiến trúc: Chuyển đổi các luồng tương tác khách hàng từ dạng cây kịch bản (Flowchart) sang dạng tự động ra quyết định (Agent).
+- Tích hợp Bot vào SDLC: Thử nghiệm đưa AI Agent vào quy trình kiểm thử phần mềm tự động hoặc viết code tài liệu.
+- Thiết lập cơ chế giám sát: Áp dụng các framework đánh giá (Evaluation) để kiểm soát chất lượng câu trả lời của AI đầu ra.
 
 ### Trải nghiệm trong event
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+Tham gia talkshow “The Thinking Behind Building the Bot” là một trải nghiệm công nghệ rất giá trị, giúp tôi mở rộng tư duy về cách xây dựng và vận hành các hệ thống AI thông minh thế hệ mới. 
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
-
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
-
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
-
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
-
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
-
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+> Tổng thể, sự kiện không chỉ giải mã bức tranh kỹ thuật phía sau những chú bot thông minh mà còn truyền cảm hứng mạnh mẽ, giúp các kỹ sư phần mềm định hình lại lộ trình phát triển bản thân trong kỷ nguyên AI Agent.
