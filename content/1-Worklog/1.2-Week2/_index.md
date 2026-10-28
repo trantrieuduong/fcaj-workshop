@@ -1,55 +1,49 @@
 ---
 title: "Week 2 Worklog"
-date: 2024-01-01
+date: 2026-10-17
 weight: 1
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
 
-
-
 ### Week 2 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Master core concepts of Amazon Virtual Private Cloud (VPC), IP address management (CIDR, Subnets), traffic routing (Route Tables), two-way Internet connectivity with Internet Gateway (IGW), and one-way outbound connectivity with NAT Gateway.
+* Proficiently configure dual-layer network security with Security Groups and Network ACLs. Deploy EC2 instances across Public/Private network zones and establish secure access using EC2 Instance Connect Endpoint (EICE).
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task Content | Start Date | Completion Date | Reference Material |
+| :--- | :--- | :--- | :--- | :--- |
+| **2** | **Topic: Overview of Amazon VPC, CIDR Address Space, Subnet Planning & VPC Creation**<br>**Knowledge:**<br>- Definition of Amazon VPC: logically isolated virtual network on AWS infrastructure, providing complete control over IP address space, route tables, and network gateways.<br>- Service Limits: default maximum of 5 VPCs per Region for an AWS account.<br>- IP range planning with CIDR blocks (from `/16` to `/28`). AWS reserved IP mechanism reserving 5 IP addresses in each Subnet (Network address `.0`, VPC Router `.1`, DNS Server `.2`, Future use `.3`, Broadcast address `.255`).<br>- Distinguish between Public Subnet and Private Subnet (determined by Route Table route to Internet Gateway). Subnet scope is always confined within 1 Availability Zone (AZ).<br>**Practice:**<br>- Create a custom VPC (`10.10.0.0/16`) via AWS Management Console.<br>- Allocate 4 Subnets across 2 AZs (AZ A and AZ B): `public-subnet-1` (`10.10.1.0/24`), `public-subnet-2` (`10.10.2.0/24`), `private-subnet-1` (`10.10.3.0/24`), `private-subnet-2` (`10.10.4.0/24`).<br>- Enable `Auto-assign public IPv4 address` for Public Subnets.<br>- Visualize network architecture using VPC Resource Map. | 10/12/2026 | 10/12/2026 | [Module 02-01](https://www.youtube.com/watch?v=O9Ac_vGHquM), [Module 02-Lab03-01](https://www.youtube.com/watch?v=O5CIvG0Wt78), [Module 02-Lab03-01.1](https://www.youtube.com/watch?v=DHYgA94SefE), [Module 02-Lab03-03.1](https://www.youtube.com/watch?v=I-5gTPDCOI8), [Module 02-Lab03-03.2](https://www.youtube.com/watch?v=xl0hyM6qHgw) |
+| **3** | **Topic: Route Tables & Internet Gateway (IGW)**<br>**Knowledge:**<br>- Role of Route Tables: a set of rules (routes) used to determine where network traffic is directed.<br>- Default Main Route Table: contains only a non-deletable `local` route allowing all subnets within the VPC to communicate.<br>- Internet Gateway (IGW): AWS-managed, horizontally scalable, redundant component that acts as a router and performs 1-to-1 NAT between Private IP and Public IP.<br>**Practice:**<br>- Create a new Internet Gateway and attach it to the VPC.<br>- Create a Custom Route Table named `public-route-table`, add a default route `0.0.0.0/0` targeting the Internet Gateway.<br>- Associate (Subnet Association) `public-route-table` with `public-subnet-1` and `public-subnet-2`. | 10/13/2026 | 10/13/2026 | [Module 02-Lab03-01.2](https://www.youtube.com/watch?v=dHoYmQR7FYs), [Module 02-Lab03-01.3](https://www.youtube.com/watch?v=XBJgHS3XQjk), [Module 02-Lab03-03.3](https://www.youtube.com/watch?v=nSRrWRBSphc), [Module 02-Lab03-03.4](https://www.youtube.com/watch?v=_6t-LnZndb0) |
+| **4** | **Topic: Network Security with Security Groups & Network Access Control Lists (NACLs)**<br>**Knowledge:**<br>- Compare Security Groups (SG) and Network ACLs (NACL):<br>&emsp;+ Security Group: Stateful virtual firewall applied at the Elastic Network Interface (ENI) level; default blocks all Inbound and allows all Outbound; supports Allow rules only.<br>&emsp;+ Network ACL: Stateless firewall applied at the Subnet level; Default NACL allows all Inbound/Outbound (`Allow All`), Custom NACL denies all (`Deny All`); evaluates rules in numerical order (lowest rule number processed first); supports both Allow and Deny rules.<br>**Practice:**<br>- Apply the Chained Security Group pattern (attaching Web Server SG ID as the Inbound source for Database Server SG). | 10/14/2026 | 10/14/2026 | [Module 02-02](https://www.youtube.com/watch?v=BPuD1l2hEQ4), [Module 02-Lab03-02.1](https://www.youtube.com/watch?v=B1qxOQLmavQ), [Module 02-Lab03-02.2](https://www.youtube.com/watch?v=GVDsDu9dOFY), [Module 02-Lab03-02.3](https://www.youtube.com/watch?v=fZa_kQ69stI), [Module 02-Lab03-03.5](https://www.youtube.com/watch?v=BclZq6Dvyjk) |
+| **5** | **Topic: Launching EC2 Instances in Subnets & Testing Internal/Internet Connectivity**<br>**Knowledge:**<br>- Operational principles of Elastic Network Interfaces (ENI) and static Elastic IP (EIP) addresses.<br>- Secure access methods for instances in Private Subnets via a Bastion Host (Jump Box) using SSH Key Forwarding.<br>**Practice:**<br>- Create a Key Pair (`.pem`) for Linux instance access.<br>- Launch EC2 instance `web-server` in `public-subnet-1`, assign `web-public-sg`, and obtain an auto-assigned Public IP.<br>- Launch EC2 instance `db-server` in `private-subnet-1`, assign `db-private-sg` (Private IP only).<br>- Use MobaXterm/PuTTY to SSH into `web-server`. From `web-server`, SSH into `db-server` via its internal Private IP and verify ICMP ping connectivity between the instances. | 10/15/2026 | 10/15/2026 | [Module 02-Lab03-04.1](https://www.youtube.com/watch?v=duJEdF_g1To), [Module 02-Lab03-04.2](https://www.youtube.com/watch?v=wWu67GyrUNY) |
+| **6** | **Topic: One-way Outbound Internet Routing via NAT Gateway & Secure Connection without Public IP via EICE**<br>**Knowledge:**<br>- NAT Gateway: AWS-managed service placed in a Public Subnet utilizing an Elastic IP to allow instances in a Private Subnet one-way outbound Internet access (downloading patches, software updates) while completely preventing unsolicited inbound connections from the Internet.<br>- Comparison between NAT Gateway and NAT Instance: NAT Gateway offers high availability, automatic scaling up to 100 Gbps, and zero administrative overhead.<br>- EC2 Instance Connect Endpoint (EICE): solution for secure SSH/RDP access to private instances without requiring a Public IP, Bastion Host, and with no additional service charges.<br>**Practice:**<br>- Allocate an Elastic IP (EIP) and create a NAT Gateway in `public-subnet-1`.<br>- Create `private-route-table`, configure default route `0.0.0.0/0` targeting NAT Gateway ID, and associate with `private-subnet-1`.<br>- Sign in to `db-server` in the Private Subnet, verify outbound connectivity by executing `ping google.com` successfully through the NAT Gateway.<br>- Create an EC2 Instance Connect Endpoint in the VPC, configure a dedicated SG for the Endpoint, and practice direct SSH from local machine into `db-server` via AWS CLI / Console without a Bastion Host. | 10/16/2026 | 10/16/2026 | [Module 02-Lab03-01.4](https://www.youtube.com/watch?v=N58agSU4O8o), [Module 02-Lab03-04.3](https://www.youtube.com/watch?v=cAcCplBJ210), [Module 02-Lab03-04.5](https://www.youtube.com/watch?v=7NjNTnXon5s) |
 
 ### Week 2 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+#### **Monday (10/12/2026):**
+* **Mastered definition and core nature of Amazon VPC**: Thoroughly understood VPC as a logically isolated virtual network on AWS cloud that isolates resources and provides full autonomy over network configuration.
+* **Proficient in IP address planning principles**: Mastered CIDR block design (recommending `/16` for VPC) and retained the rule that AWS reserves 5 IP addresses per subnet (Network, Router, DNS, Reserved, Broadcast) for underlying networking services.
+* **Differentiated Multi-AZ network topology**: Understood that each subnet must reside within a specific Availability Zone (AZ). Deploying resources across multiple AZs is the golden standard for High Availability (HA).
+* **Successfully provisioned foundation VPC infrastructure**: Hands-on created a custom VPC, provisioned 4 subnets (2 Public, 2 Private distributed across 2 AZs), enabled Auto-assign Public IP for Public Subnets, and visualized resource associations via VPC Resource Map.
 
-* Successfully created and configured an AWS Free Tier account.
+#### **Tuesday (10/13/2026):**
+* **Mastered routing mechanisms with Route Tables**: Differentiated between Default Main Route Table (containing only `local` route for intra-VPC communication) and Custom Route Tables. Understood routing priority based on Longest Prefix Match.
+* **Understood the role of Internet Gateway (IGW)**: Recognized IGW as a horizontally scalable, redundant two-way gateway between VPC and the Internet performing 1-to-1 NAT between private and public IP addresses.
+* **Successfully configured Public Subnet networking**: Created and attached an Internet Gateway to the VPC, configured `public-route-table` with default route `0.0.0.0/0` pointing to IGW, and properly associated it with Public Subnets.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+#### **Wednesday (10/14/2026):**
+* **Mastered dual-layer security on AWS**: Effectively compared and applied Security Groups and Network ACLs.
+* **Mastered Stateful vs Stateless characteristics**: Understood Stateful filtering in Security Groups (allowing inbound automatically permits outbound reply traffic) simplifying rules, as opposed to Stateless filtering in NACL requiring explicit inbound and outbound rule configurations.
+* **Implemented tiered Security Group architecture**: Successfully created `web-public-sg` for the Web tier and `db-private-sg` for the Database tier. Applied Chained Security Groups (restricting DB access exclusively to instances attached to `web-public-sg`), maximizing system security.
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+#### **Thursday (10/15/2026):**
+* **Understood Elastic Network Interface (ENI) architecture**: Grasped the principle that IP addresses (Private and Public IPs) are bound to virtual network interfaces (ENIs) rather than permanently attached to EC2 instances, enabling flexible detachment and migration during failures.
+* **Mastered multi-tier instance deployment**: Successfully launched `web-server` in the Public Subnet and `db-server` in the Private Subnet with respective Key Pairs, Security Groups, and IP assignments.
+* **Mastered Bastion Host access pattern**: Successfully established SSH connection from local machine to `web-server` (Public IP), then securely forwarded SSH connection to `db-server` (Private IP) across the internal VPC network.
 
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+#### **Friday (10/16/2026):**
+* **Mastered NAT Gateway solutions for Private Subnets**: Understood how NAT Gateway translates source private IP addresses into its Elastic IP for outbound requests while keeping the private instances hidden from the Internet.
+* **Successfully deployed and verified NAT Gateway**: Allocated an Elastic IP, launched NAT Gateway in Public Subnet, routed `0.0.0.0/0` in `private-route-table` to NAT Gateway, and verified outbound connectivity via `ping google.com` from `db-server` inside the Private Subnet.
+* **Mastered EC2 Instance Connect Endpoint (EICE)**: Understood key advantages of EICE (eliminates Bastion Host costs, removes need for Public IPs, controls permissions via IAM policies). Successfully configured EICE and performed secure direct SSH into private instances via AWS CLI/Console.
