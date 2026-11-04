@@ -1,57 +1,50 @@
 ---
 title: "Worklog Tuần 3"
-date: 2024-01-01
+date: 2026-10-24
 weight: 1
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
 
 
-
 ### Mục tiêu tuần 3:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Thành thạo các giải pháp kết nối mạng nâng cao Multi-VPC và Hybrid Networking. Khởi tạo và cấu hình VPC Peering kết nối liên VPC, cập nhật bảng định tuyến và điều chỉnh NACL.
+* Hiểu rõ bản chất các công nghệ kết nối AWS Site-to-Site VPN, AWS Direct Connect, Transit Gateway và dịch vụ cân bằng tải Elastic Load Balancing (ELB).
+* Xây dựng hệ thống phân giải tên miền lai Hybrid DNS bằng Amazon Route 53 Resolver (Inbound/Outbound Endpoints & Rules).
+* Thành thạo quy trình kiểm thử hai chiều và dọn dẹp tài nguyên an toàn.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Nội dung công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| ------ | ------ | ------ | ------ | ------ |
+| **2** | **Chủ đề: Mô hình Kết nối Multi-VPC với VPC Peering & Cấu hình Bảng định tuyến** <br>• **Kiến thức:** <br>- Bản chất VPC Peering: kết nối mạng 1-1 giữa 2 VPC cho phép giao tiếp bằng địa chỉ Private IP thông qua đường mạng backbone của AWS.<br>- Các điều kiện tiên quyết: Dải CIDR của 2 VPC tuyệt đối không được trùng lặp (non-overlapping). Không hỗ trợ chuyển tiếp định tuyến (Transitive Routing). Hỗ trợ Peering giữa các AWS Account khác nhau và giữa các AWS Region khác nhau (Cross-Region Peering).<br>• **Thực hành:** <br>- Sử dụng CloudFormation Template dựng tự động 2 VPC riêng biệt: `MyVPC` (`172.31.0.0/16`) và `HG VPC` (`10.10.0.0/16`), kèm các EC2 instances thử nghiệm.<br>- Khởi tạo VPC Peering Connection từ `MyVPC` (Requester) tới `HG VPC` (Acceptor) và chấp nhận (Accept) yêu cầu kết nối.<br>- Cập nhật Route Table của `MyVPC` (thêm quy tắc trỏ `10.10.0.0/16` về Peering Connection ID) và Route Table của `HG VPC` (thêm quy tắc trỏ `172.31.0.0/16` về Peering Connection ID). | 19/10/2026 | 19/10/2026 | [Module 02-Lab19-01](https://www.youtube.com/watch?v=sllYqAECBoM), [Module 02-Lab19-02.1](https://www.youtube.com/watch?v=K2Qzwym2Z6k), [Module 02-Lab19-02.2](https://www.youtube.com/watch?v=COc_XxJwGYc), [Module 02-Lab19-02.3](https://www.youtube.com/watch?v=TQFwQAre0H4), [Module 02-Lab19-04](https://www.youtube.com/watch?v=drKX_FnW9r8), [Module 02-Lab19-05](https://www.youtube.com/watch?v=bOIq3-2D17Y) |
+| **3** | **Chủ đề: Kiểm soát An ninh Peering qua NACL, Kích hoạt Cross-Peer DNS & Dọn dẹp Lab 19** <br>• **Kiến thức:** <br>- Phương pháp kiểm soát traffic Peering ở cấp độ Subnet bằng Network ACL (NACL).<br>- Tính năng Enable Cross-Peer DNS Resolution: cho phép máy chủ ở VPC này phân giải Public DNS Name của máy chủ ở VPC đối phương thành địa chỉ Private IP (thay vì Public IP), giúp lưu lượng đi hoàn toàn qua mạng nội bộ AWS thay vì ra Internet.<br>• **Thực hành:** <br>- Cập nhật Inbound Rule của NACL thuộc `HG VPC`, chỉ giới hạn cho phép dải CIDR `172.31.0.0/16` (`MyVPC`) truy cập.<br>- Bật tính năng `Allow DNS resolution from acceptor/requester VPC` trên giao diện cấu hình VPC Peering.<br>- Kiểm thử lệnh `ping` DNS Name từ `MyVPC` sang `HG VPC`, xác nhận trả về địa chỉ Private IP (`10.10.x.x`) với độ trễ thấp.<br>- Thực hiện quy trình xóa tài nguyên Lab 19: Xóa EC2 Instances -> Xóa Peering Connection -> Xóa Security Groups -> Xóa CloudFormation Stacks. | 20/10/2026 | 20/10/2026 | [Module 02-Lab19-03](https://www.youtube.com/watch?v=L-2YfZceoAU), [Module 02-Lab19-06](https://www.youtube.com/watch?v=H8o5TSzb_l4), [Module 02-Lab19-07](https://www.youtube.com/watch?v=Va6_jUcwYlA) |
+| **4** | **Chủ đề: Kết nối Hybrid Networking (VPN, Direct Connect), Transit Gateway & Elastic Load Balancing** <br>• **Kiến thức:** <br>- AWS Site-to-Site VPN: kết nối mã hóa IPSec giữa Virtual Private Gateway (phía AWS) và Customer Gateway (phía On-premises).<br>- AWS Direct Connect (DX): đường truyền vật lý dành riêng (dedicated connection) từ Data Center đến AWS qua đối tác (Viettel, FPT, CMC tại Việt Nam), độ trễ siêu thấp (20-30ms), không mã hóa mặc định (cần kết hợp VPN trên DX để bảo mật).<br>- AWS Transit Gateway: bộ tập trung trung tâm (Hub-and-Spoke) đơn giản hóa việc kết nối hàng nghìn VPC và mạng On-premises, thay thế hàng nghìn kết nối VPC Peering phức tạp.<br>- Elastic Load Balancing (ELB): phân phối tải lưu lượng tự động. Phân loại 4 loại Load Balancer:<br>  + Application Load Balancer (ALB): Layer 7 (HTTP/HTTPS), hỗ trợ Path-based routing, Host-based routing, Sticky Sessions.<br>  + Network Load Balancer (NLB): Layer 4 (TCP/UDP/TLS), hiệu năng cực cao (hàng triệu req/s), hỗ trợ IP Tĩnh (Static IP).<br>  + Gateway Load Balancer (GLB): Layer 3, tích hợp các thiết bị tường lửa ảo bên thứ ba (Third-party Virtual Appliances).<br>  + Classic Load Balancer (CLB): thế hệ cũ (Layer 4/7). | 21/10/2026 | 21/10/2026 | [Module 02-03](https://www.youtube.com/watch?v=CXU8D3kyxIc) |
+| **5** | **Chủ đề: Thiết lập Hệ thống Phân giải Tên miền Lai (Hybrid DNS) với Route 53 Resolver** <br>• **Kiến thức:** <br>- Kiến trúc Hybrid DNS: cho phép môi trường AWS VPC và môi trường On-premises phân giải tên miền nội bộ của nhau một cách tự động.<br>- Cấu trúc Amazon Route 53 Resolver:<br>  + Outbound Endpoint: đính kèm ENI vào Subnet, chịu trách nhiệm chuyển tiếp (forward) các truy vấn DNS từ AWS VPC sang máy chủ DNS On-premises.<br>  + Resolver Rules: định nghĩa tên miền On-premises và IP target DNS On-premises để Outbound Endpoint định tuyến.<br>  + Inbound Endpoint: đính kèm ENI vào Subnet, đóng vai trò làm IP đầu nhận các truy vấn DNS gửi từ On-premises tới các Private Hosted Zone trên AWS.<br>• **Thực hành:** <br>- Triển khai CloudFormation dựng hạ tầng VPC và mô phỏng On-premises bằng AWS Managed Microsoft Active Directory (AD) và máy chủ Remote Desktop Gateway (RDGW).<br>- Khởi tạo Route 53 Outbound Endpoint trên 2 AZ (`AZ A` và `AZ C`).<br>- Khởi tạo Route 53 Resolver Forwarding Rule trỏ tới 2 IP của Microsoft AD.<br>- Khởi tạo Route 53 Inbound Endpoint trên 2 AZ để chuẩn bị nhận truy vấn từ phía On-premises. | 22/10/2026 | 22/10/2026 | [Module 02-Lab10-01](https://www.youtube.com/watch?v=FGicpWOmMDI), [Module 02-Lab10-02.1](https://www.youtube.com/watch?v=Oo2UpjL-exE), [Module 02-Lab10-02.2](https://www.youtube.com/watch?v=EQ-5P6U7Ph4), [Module 02-Lab10-02.3](https://www.youtube.com/watch?v=kE_krznNBFU), [Module 02-Lab10-03](https://www.youtube.com/watch?v=fHaA6XBBiWA), [Module 02-Lab10-05](https://www.youtube.com/watch?v=HACor1gL3ww), [Module 02-Lab10-05.1](https://www.youtube.com/watch?v=YRNb7bJFtQU), [Module 02-Lab10-05.2](https://www.youtube.com/watch?v=3KwnJsVivOs), [Module 02-Lab10-05.3](https://www.youtube.com/watch?v=tUi1AYFsdbo) |
+| **6** | **Chủ đề: Kiểm thử Truy vấn Hybrid DNS hai chiều & Quy trình Dọn dẹp Tài nguyên An toàn** <br>• **Kiến thức:** <br>- Cơ chế phân giải địa chỉ DNS trong VPC mặc định sử dụng IP `VPC CIDR + 2` (ví dụ VPC `10.0.0.0/16` có DNS Server là `10.0.0.2`).<br>- Quy trình dọn dẹp tài nguyên có tính phụ thuộc (Dependency-aware Teardown) để tránh bị đọng tài nguyên gán với ENI gây lỗi dọn dẹp hoặc phát sinh chi phí phát sinh.<br>• **Thực hành:** <br>- Thực hiện quy trình dọn dẹp tài nguyên theo đúng thứ tự tiêu chuẩn:<br>  1. Xóa Inbound Endpoint.<br>  2. Gỡ liên kết (Disassociate) VPC khỏi Resolver Rule, sau đó xóa Resolver Rule.<br>  3. Xóa Outbound Endpoint.<br>  4. Xóa AWS Managed Microsoft AD trong Directory Service.<br>  5. Xóa các CloudFormation Stacks (`RDGW Stack` và `VPC Stack`). | 23/10/2026 | 23/10/2026 | [Module 02-Lab10-05.4](https://www.youtube.com/watch?v=r-00KoWbC8c), [Module 02-Lab10-06](https://www.youtube.com/watch?v=5lMR8zA_DXU) |
 
 ### Kết quả đạt được tuần 3:
+#### **Thứ Hai (19/10/2026):**
+* **VPC Peering**: Hiểu rõ VPC Peering là kết nối mạng 1-1 riêng tư giữa 2 VPC trên hạ tầng mạng nội bộ AWS. Dải IP CIDR giữa 2 VPC tuyệt đối không được chồng lấp và không có tính chất bắc cầu (Non-transitive routing).
+* **Triển khai thành công hạ tầng Multi-VPC**: Sử dụng CloudFormation tạo nhanh `MyVPC` (`172.31.0.0/16`) và `HG VPC` (`10.10.0.0/16`).
+* **Khởi tạo và thiết lập định tuyến Peering**: Tạo Peering Connection, chấp nhận yêu cầu kết nối, đồng thời bổ sung quy tắc định tuyến chéo vào bảng định tuyến của cả 2 VPC (Route Table `MyVPC` trỏ dải `10.10.0.0/16` về Peering ID; Route Table `HG VPC` trỏ dải `172.31.0.0/16` về Peering ID).
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+#### **Thứ Ba (20/10/2026):**
+* **Cấu hình bảo mật nâng cao cho VPC Peering**: Sử dụng Network ACLs để xiết chặt an ninh ở cấp Subnet, chỉ cho phép các gói tin từ dải CIDR của VPC đối phương đi qua Peering connection.
+* **Tính năng Cross-Peer DNS Resolution**: Kích hoạt thành công tính năng phân giải DNS chéo trong Peering connection, giúp các truy vấn DNS đến Public DNS Name của EC2 ở VPC đối phương tự động phân giải thành Private IP nội bộ, tối ưu hóa độ trễ và tiết kiệm chi phí Data Transfer.
+* **Dọn dẹp tài nguyên**: Thực hiện dọn dẹp toàn bộ máy chủ, Peering connection, Security Groups và các Stacks CloudFormation một cách an toàn, không để sót tài nguyên chạy ngầm.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+#### **Thứ Tư (21/10/2026):**
+* **Hybrid Networking**: Phân biệt rõ ràng giữa AWS Site-to-Site VPN (kết nối mã hóa IPSec qua Internet) và AWS Direct Connect (đường truyền vật lý riêng biệt, độ trễ thấp 20-30ms tại Việt Nam qua các đối tác Viettel/FPT/CMC).
+* **AWS Transit Gateway**: Transit Gateway như một Hub trung tâm kết nối hàng nghìn VPC và mạng On-premises, giúp loại bỏ sự phức tạp của mạng lưới VPC Peering dạng Mesh.
+* **Elastic Load Balancing (ELB)**: Phân biệt phạm vi hoạt động và trường hợp sử dụng của 4 loại Load Balancer: ALB (Layer 7 - Web/App, Path Routing), NLB (Layer 4 - Hiệu năng cực cao, Static IP), GLB (Layer 3 - Tường lửa bảo mật bên thứ ba), và CLB (Thế hệ cũ). Nắm vững tính năng Sticky Sessions (Section Affinity) và Health Checks.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+#### **Thứ Năm (22/10/2026):**
+* **Hybrid DNS**: Route 53 Resolver đóng vai trò cầu nối DNS giữa môi trường đám mây AWS và môi trường On-premises.
+* **Phân biệt vai trò Inbound và Outbound Endpoints**: Outbound Endpoint dùng để đẩy truy vấn DNS từ AWS sang On-premises (kết hợp Forwarding Rules), còn Inbound Endpoint làm đầu nhận truy vấn DNS từ On-premises gửi vào các Private Hosted Zone của AWS.
+* **Khởi tạo thành công các thành phần Hybrid DNS**: Đã dựng môi trường giả lập On-premises với AWS Managed Microsoft AD và máy chủ RDGW, khởi tạo thành công Outbound Endpoint trên 2 AZ, thiết lập Forwarding Rule cho tên miền `onprem.example.com` và tạo Inbound Endpoint an toàn.
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+#### **Thứ Sáu (23/10/2026):**
+* **Kiểm thử phân giải Tên miền Hybrid hai chiều**: Đăng nhập RDP vào máy chủ Windows RDGW, thực thi thành công lệnh `nslookup onprem.example.com` và `ping onprem.example.com`. Tên miền được phân giải chính xác sang địa chỉ IP nội bộ (`10.0.3.x`) qua DNS Server của VPC (`10.0.0.2`), đạt tỷ lệ phản hồi 100%.
+* **Nắm vững quy trình dọn dẹp tài nguyên đính kèm ENI**: Nắm vững thứ tự gỡ bỏ tài nguyên theo đúng luồng phụ thuộc (Disassociate Rule -> Xóa Endpoints -> Xóa Directory -> Xóa Stacks).
+* **Hoàn tất dọn dẹp sạch sẽ tài nguyên**: Xóa thành công toàn bộ tài nguyên Lab 10, đảm bảo tài khoản AWS không phát sinh chi phí ngoài ý muốn, sẵn sàng cho các Module tiếp theo.

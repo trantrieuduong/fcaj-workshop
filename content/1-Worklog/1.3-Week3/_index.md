@@ -1,55 +1,49 @@
 ---
 title: "Week 3 Worklog"
-date: 2024-01-01
+date: 2026-10-24
 weight: 1
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
 
-
-
 ### Week 3 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Master advanced Multi-VPC and Hybrid Networking connectivity solutions. Create and configure VPC Peering for inter-VPC communication, update Route Tables, and adjust NACLs.
+* Thoroughly understand the core mechanisms of AWS Site-to-Site VPN, AWS Direct Connect, Transit Gateway, and Elastic Load Balancing (ELB).
+* Build a Hybrid DNS resolution system using Amazon Route 53 Resolver (Inbound/Outbound Endpoints & Rules).
+* Master two-way testing workflows and safe resource teardown procedures.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task Content | Start Date | Completion Date | Reference Material |
+| :--- | :--- | :--- | :--- | :--- |
+| **2** | **Topic: Multi-VPC Connectivity with VPC Peering & Route Table Configuration** <br>• **Knowledge:** <br>- Nature of VPC Peering: 1-to-1 private network connection between 2 VPCs allowing communication via Private IP addresses over AWS backbone network.<br>- Prerequisites: CIDR blocks of the 2 VPCs must be non-overlapping. Does not support Transitive Routing. Supports Peering across different AWS Accounts and different AWS Regions (Cross-Region Peering).<br>• **Practice:** <br>- Use CloudFormation Template to automatically deploy 2 separate VPCs: `MyVPC` (`172.31.0.0/16`) and `HG VPC` (`10.10.0.0/16`), along with test EC2 instances.<br>- Create VPC Peering Connection from `MyVPC` (Requester) to `HG VPC` (Acceptor) and accept the peering connection request.<br>- Update `MyVPC` Route Table (add route pointing `10.10.0.0/16` to Peering Connection ID) and `HG VPC` Route Table (add route pointing `172.31.0.0/16` to Peering Connection ID). | 10/19/2026 | 10/19/2026 | [Module 02-Lab19-01](https://www.youtube.com/watch?v=sllYqAECBoM), [Module 02-Lab19-02.1](https://www.youtube.com/watch?v=K2Qzwym2Z6k), [Module 02-Lab19-02.2](https://www.youtube.com/watch?v=COc_XxJwGYc), [Module 02-Lab19-02.3](https://www.youtube.com/watch?v=TQFwQAre0H4), [Module 02-Lab19-04](https://www.youtube.com/watch?v=drKX_FnW9r8), [Module 02-Lab19-05](https://www.youtube.com/watch?v=bOIq3-2D17Y) |
+| **3** | **Topic: Peering Security Control via NACL, Enabling Cross-Peer DNS & Lab 19 Teardown** <br>• **Knowledge:** <br>- Methods for controlling Peering traffic at the Subnet level using Network ACLs (NACL).<br>- Enable Cross-Peer DNS Resolution feature: allows instances in one VPC to resolve Public DNS hostnames of instances in the peered VPC to Private IP addresses (instead of Public IPs), routing traffic entirely over the AWS internal network instead of the Internet.<br>• **Practice:** <br>- Update Inbound Rule of NACL in `HG VPC` to only allow traffic from CIDR block `172.31.0.0/16` (`MyVPC`).<br>- Enable `Allow DNS resolution from acceptor/requester VPC` in VPC Peering settings.<br>- Test DNS Name `ping` from `MyVPC` to `HG VPC`, confirming it resolves to Private IP (`10.10.x.x`) with low latency.<br>- Execute Lab 19 resource teardown process: Delete EC2 Instances -> Delete Peering Connection -> Delete Security Groups -> Delete CloudFormation Stacks. | 10/20/2026 | 10/20/2026 | [Module 02-Lab19-03](https://www.youtube.com/watch?v=L-2YfZceoAU), [Module 02-Lab19-06](https://www.youtube.com/watch?v=H8o5TSzb_l4), [Module 02-Lab19-07](https://www.youtube.com/watch?v=Va6_jUcwYlA) |
+| **4** | **Topic: Hybrid Networking (VPN, Direct Connect), Transit Gateway & Elastic Load Balancing** <br>• **Knowledge:** <br>- AWS Site-to-Site VPN: IPsec encrypted connection between Virtual Private Gateway (AWS side) and Customer Gateway (On-premises side).<br>- AWS Direct Connect (DX): dedicated physical network connection from Data Center to AWS via partners (Viettel, FPT, CMC in Vietnam), ultra-low latency (20-30ms), unencrypted by default (can combine VPN over DX for security).<br>- AWS Transit Gateway: central hub (Hub-and-Spoke) simplifying the interconnection of thousands of VPCs and On-premises networks, replacing complex full-mesh VPC Peering connections.<br>- Elastic Load Balancing (ELB): automatically distributes incoming application traffic. 4 Load Balancer types:<br>  + Application Load Balancer (ALB): Layer 7 (HTTP/HTTPS), supports Path-based routing, Host-based routing, Sticky Sessions.<br>  + Network Load Balancer (NLB): Layer 4 (TCP/UDP/TLS), ultra-high performance (millions of req/s), supports Static IPs.<br>  + Gateway Load Balancer (GLB): Layer 3, integrates third-party Virtual Appliances (firewalls/security devices).<br>  + Classic Load Balancer (CLB): legacy generation (Layer 4/7). | 10/21/2026 | 10/21/2026 | [Module 02-03](https://www.youtube.com/watch?v=CXU8D3kyxIc) |
+| **5** | **Topic: Setting Up Hybrid DNS Resolution System with Route 53 Resolver** <br>• **Knowledge:** <br>- Hybrid DNS architecture: allows AWS VPC and On-premises environments to resolve each other's internal domain names seamlessly.<br>- Amazon Route 53 Resolver structure:<br>  + Outbound Endpoint: attaches ENIs to Subnets, forwards DNS queries from AWS VPC to On-premises DNS servers.<br>  + Resolver Rules: defines On-premises domain names and target DNS server IPs for Outbound Endpoint routing.<br>  + Inbound Endpoint: attaches ENIs to Subnets, acts as receiver IP for DNS queries forwarded from On-premises to AWS Private Hosted Zones.<br>• **Practice:** <br>- Deploy CloudFormation to provision VPC infrastructure and simulate On-premises using AWS Managed Microsoft Active Directory (AD) and Remote Desktop Gateway (RDGW) server.<br>- Create Route 53 Outbound Endpoint across 2 AZs (`AZ A` and `AZ C`).<br>- Create Route 53 Resolver Forwarding Rule pointing to Microsoft AD's 2 DNS IPs.<br>- Create Route 53 Inbound Endpoint across 2 AZs in preparation for incoming on-premises queries. | 10/22/2026 | 10/22/2026 | [Module 02-Lab10-01](https://www.youtube.com/watch?v=FGicpWOmMDI), [Module 02-Lab10-02.1](https://www.youtube.com/watch?v=Oo2UpjL-exE), [Module 02-Lab10-02.2](https://www.youtube.com/watch?v=EQ-5P6U7Ph4), [Module 02-Lab10-02.3](https://www.youtube.com/watch?v=kE_krznNBFU), [Module 02-Lab10-03](https://www.youtube.com/watch?v=fHaA6XBBiWA), [Module 02-Lab10-05](https://www.youtube.com/watch?v=HACor1gL3ww), [Module 02-Lab10-05.1](https://www.youtube.com/watch?v=YRNb7bJFtQU), [Module 02-Lab10-05.2](https://www.youtube.com/watch?v=3KwnJsVivOs), [Module 02-Lab10-05.3](https://www.youtube.com/watch?v=tUi1AYFsdbo) |
+| **6** | **Topic: Two-way Hybrid DNS Query Testing & Safe Resource Teardown Workflow** <br>• **Knowledge:** <br>- DNS resolution mechanism in VPC defaults to using `VPC CIDR + 2` IP (e.g., VPC `10.0.0.0/16` has DNS Server at `10.0.0.2`).<br>- Dependency-aware Teardown workflow to prevent stuck resources attached to ENIs causing cleanup errors or ongoing unexpected charges.<br>• **Practice:** <br>- Execute resource teardown process following standard order of dependencies:<br>  1. Delete Inbound Endpoint.<br>  2. Disassociate VPC from Resolver Rule, then delete Resolver Rule.<br>  3. Delete Outbound Endpoint.<br>  4. Delete AWS Managed Microsoft AD in Directory Service.<br>  5. Delete CloudFormation Stacks (`RDGW Stack` and `VPC Stack`). | 10/23/2026 | 10/23/2026 | [Module 02-Lab10-05.4](https://www.youtube.com/watch?v=r-00KoWbC8c), [Module 02-Lab10-06](https://www.youtube.com/watch?v=5lMR8zA_DXU) |
 
 ### Week 3 Achievements:
+#### **Monday (10/19/2026):**
+* **VPC Peering**: Thoroughly understood VPC Peering as a private 1-to-1 network connection between 2 VPCs across AWS internal network infrastructure. CIDR IP blocks between the two VPCs must not overlap and non-transitive routing applies.
+* **Successfully deployed Multi-VPC infrastructure**: Used CloudFormation to quickly provision `MyVPC` (`172.31.0.0/16`) and `HG VPC` (`10.10.0.0/16`).
+* **Created and configured Peering routing**: Created Peering Connection, accepted the connection request, and added cross-routing rules to Route Tables of both VPCs (`MyVPC` Route Table pointing `10.10.0.0/16` to Peering ID; `HG VPC` Route Table pointing `172.31.0.0/16` to Peering ID).
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+#### **Tuesday (10/20/2026):**
+* **Advanced security configuration for VPC Peering**: Used Network ACLs to tighten security at the Subnet level, only allowing packets from the peered VPC CIDR block through the Peering connection.
+* **Cross-Peer DNS Resolution feature**: Successfully enabled Cross-Peer DNS resolution in the Peering connection, allowing DNS queries for EC2 Public DNS Hostnames in the peered VPC to automatically resolve to internal Private IPs, optimizing latency and reducing Data Transfer costs.
+* **Resource teardown**: Safely cleaned up all instances, Peering connection, Security Groups, and CloudFormation Stacks without leaving lingering background resources.
 
-* Successfully created and configured an AWS Free Tier account.
+#### **Wednesday (10/21/2026):**
+* **Hybrid Networking**: Clearly distinguished between AWS Site-to-Site VPN (IPsec encrypted connection over the public Internet) and AWS Direct Connect (dedicated physical line, low latency of 20-30ms in Vietnam via partners Viettel/FPT/CMC).
+* **AWS Transit Gateway**: Grasped Transit Gateway as a central Hub connecting thousands of VPCs and On-premises networks, eliminating the complexity of mesh VPC Peering topologies.
+* **Elastic Load Balancing (ELB)**: Differentiated operational scope and use cases for 4 Load Balancer types: ALB (Layer 7 - Web/App, Path Routing), NLB (Layer 4 - Ultra-high performance, Static IP), GLB (Layer 3 - Third-party security firewalls), and CLB (Legacy). Mastered Sticky Sessions (Session Affinity) and Health Checks.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+#### **Thursday (10/22/2026):**
+* **Hybrid DNS**: Understood Route 53 Resolver as a DNS bridge between AWS cloud environment and On-premises environment.
+* **Differentiated roles of Inbound and Outbound Endpoints**: Outbound Endpoint forwards DNS queries from AWS to On-premises (combined with Forwarding Rules), while Inbound Endpoint receives DNS queries from On-premises into AWS Private Hosted Zones.
+* **Successfully provisioned Hybrid DNS components**: Built an On-premises simulated environment with AWS Managed Microsoft AD and RDGW server, successfully created Outbound Endpoint across 2 AZs, established Forwarding Rule for domain `onprem.example.com`, and created secure Inbound Endpoint.
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+#### **Friday (10/23/2026):**
+* **Tested two-way Hybrid DNS resolution**: Logged in via RDP to the Windows RDGW server, successfully executed `nslookup onprem.example.com` and `ping onprem.example.com`. The domain name accurately resolved to the internal IP address (`10.0.3.x`) through the VPC DNS Server (`10.0.0.2`), achieving 100% response rate.
+* **Mastered teardown workflow for ENI-attached resources**: Mastered the exact deletion sequence based on dependencies (Disassociate Rule -> Delete Endpoints -> Delete Directory -> Delete Stacks).
+* **Completed clean resource teardown**: Successfully cleaned up all Lab 10 resources, ensuring no unexpected costs were incurred on the AWS account and ready for upcoming modules.
