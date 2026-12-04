@@ -8,8 +8,8 @@ pre: " <b> 1.2. </b> "
 
 ### Week 2 Objectives:
 
-* Master core concepts of Amazon Virtual Private Cloud (VPC), IP address management (CIDR, Subnets), traffic routing (Route Tables), two-way Internet connectivity with Internet Gateway (IGW), and one-way outbound connectivity with NAT Gateway.
-* Proficiently configure dual-layer network security with Security Groups and Network ACLs. Deploy EC2 instances across Public/Private network zones and establish secure access using EC2 Instance Connect Endpoint (EICE).
+* Learn core concepts of Amazon Virtual Private Cloud (VPC), IP address management (CIDR, Subnets), traffic routing (Route Tables), two-way Internet connectivity with Internet Gateway (IGW), and one-way outbound connectivity with NAT Gateway.
+* Practice configuring dual-layer network security with Security Groups and Network ACLs. Deploy EC2 instances across Public/Private network zones and establish secure access using EC2 Instance Connect Endpoint (EICE).
 
 ### Tasks to be carried out this week:
 | Day | Task Content | Start Date | Completion Date | Reference Material |
@@ -23,27 +23,27 @@ pre: " <b> 1.2. </b> "
 ### Week 2 Achievements:
 
 #### **Monday (10/12/2026):**
-* **Mastered definition and core nature of Amazon VPC**: Thoroughly understood VPC as a logically isolated virtual network on AWS cloud that isolates resources and provides full autonomy over network configuration.
-* **Proficient in IP address planning principles**: Mastered CIDR block design (recommending `/16` for VPC) and retained the rule that AWS reserves 5 IP addresses per subnet (Network, Router, DNS, Reserved, Broadcast) for underlying networking services.
+* **Learned definition and core nature of Amazon VPC**: Understood VPC as a logically isolated virtual network on AWS cloud that isolates resources and provides full autonomy over network configuration.
+* **Applied IP address planning principles**: Learned CIDR block design (recommending `/16` for VPC) and the rule that AWS reserves 5 IP addresses per subnet (Network, Router, DNS, Reserved, Broadcast) for underlying networking services.
 * **Differentiated Multi-AZ network topology**: Understood that each subnet must reside within a specific Availability Zone (AZ). Deploying resources across multiple AZs is the golden standard for High Availability (HA).
 * **Successfully provisioned foundation VPC infrastructure**: Hands-on created a custom VPC, provisioned 4 subnets (2 Public, 2 Private distributed across 2 AZs), enabled Auto-assign Public IP for Public Subnets, and visualized resource associations via VPC Resource Map.
 
 #### **Tuesday (10/13/2026):**
-* **Mastered routing mechanisms with Route Tables**: Differentiated between Default Main Route Table (containing only `local` route for intra-VPC communication) and Custom Route Tables. Understood routing priority based on Longest Prefix Match.
+* **Learned routing mechanisms with Route Tables**: Differentiated between Default Main Route Table (containing only `local` route for intra-VPC communication) and Custom Route Tables, and understood routing priority based on Longest Prefix Match.
 * **Understood the role of Internet Gateway (IGW)**: Recognized IGW as a horizontally scalable, redundant two-way gateway between VPC and the Internet performing 1-to-1 NAT between private and public IP addresses.
 * **Successfully configured Public Subnet networking**: Created and attached an Internet Gateway to the VPC, configured `public-route-table` with default route `0.0.0.0/0` pointing to IGW, and properly associated it with Public Subnets.
 
 #### **Wednesday (10/14/2026):**
-* **Mastered dual-layer security on AWS**: Effectively compared and applied Security Groups and Network ACLs.
-* **Mastered Stateful vs Stateless characteristics**: Understood Stateful filtering in Security Groups (allowing inbound automatically permits outbound reply traffic) simplifying rules, as opposed to Stateless filtering in NACL requiring explicit inbound and outbound rule configurations.
+* **Practiced dual-layer security on AWS**: Compared and applied Security Groups and Network ACLs.
+* **Learned Stateful vs Stateless characteristics**: Understood Stateful filtering in Security Groups (allowing inbound automatically permits outbound reply traffic) simplifying rules, as opposed to Stateless filtering in NACL requiring explicit inbound and outbound rule configurations.
 * **Implemented tiered Security Group architecture**: Successfully created `web-public-sg` for the Web tier and `db-private-sg` for the Database tier. Applied Chained Security Groups (restricting DB access exclusively to instances attached to `web-public-sg`), maximizing system security.
 
 #### **Thursday (10/15/2026):**
-* **Understood Elastic Network Interface (ENI) architecture**: Grasped the principle that IP addresses (Private and Public IPs) are bound to virtual network interfaces (ENIs) rather than permanently attached to EC2 instances, enabling flexible detachment and migration during failures.
-* **Mastered multi-tier instance deployment**: Successfully launched `web-server` in the Public Subnet and `db-server` in the Private Subnet with respective Key Pairs, Security Groups, and IP assignments.
-* **Mastered Bastion Host access pattern**: Successfully established SSH connection from local machine to `web-server` (Public IP), then securely forwarded SSH connection to `db-server` (Private IP) across the internal VPC network.
+* **Understood Elastic Network Interface (ENI) architecture**: Learned the principle that IP addresses (Private and Public IPs) are bound to virtual network interfaces (ENIs) rather than permanently attached to EC2 instances, enabling flexible detachment and migration during failures.
+* **Practiced multi-tier instance deployment**: Successfully launched `web-server` in the Public Subnet and `db-server` in the Private Subnet with respective Key Pairs, Security Groups, and IP assignments.
+* **Practiced Bastion Host access pattern**: Successfully established SSH connection from local machine to `web-server` (Public IP), then securely forwarded SSH connection to `db-server` (Private IP) across the internal VPC network.
 
 #### **Friday (10/16/2026):**
-* **Mastered NAT Gateway solutions for Private Subnets**: Understood how NAT Gateway translates source private IP addresses into its Elastic IP for outbound requests while keeping the private instances hidden from the Internet.
+* **Learned NAT Gateway solutions for Private Subnets**: Understood how NAT Gateway translates source private IP addresses into its Elastic IP for outbound requests while keeping the private instances hidden from the Internet.
 * **Successfully deployed and verified NAT Gateway**: Allocated an Elastic IP, launched NAT Gateway in Public Subnet, routed `0.0.0.0/0` in `private-route-table` to NAT Gateway, and verified outbound connectivity via `ping google.com` from `db-server` inside the Private Subnet.
-* **Mastered EC2 Instance Connect Endpoint (EICE)**: Understood key advantages of EICE (eliminates Bastion Host costs, removes need for Public IPs, controls permissions via IAM policies). Successfully configured EICE and performed secure direct SSH into private instances via AWS CLI/Console.
+* **Used EC2 Instance Connect Endpoint (EICE)**: Understood key advantages of EICE (eliminates Bastion Host costs, removes need for Public IPs, controls permissions via IAM policies). Successfully configured EICE and performed secure direct SSH into private instances via AWS CLI/Console.

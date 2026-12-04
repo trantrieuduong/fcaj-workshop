@@ -8,8 +8,8 @@ pre: " <b> 1.4. </b> "
 
 ### Week 4 Objectives:
 
-* Master core concepts of Compute infrastructure on AWS, operational mechanisms of Amazon EC2 virtual servers, hardware architecture, processor generations, storage solutions (EBS, Instance Store), server bootstrap automation techniques with User Data/Metadata, and flexible scaling with EC2 Auto Scaling.
-* Master object storage workflows with Amazon S3, deploy an end-to-end Static Website Hosting solution, apply rigorous security mechanisms (Block Public Access, Bucket Policies, ACLs), optimize latency and protect infrastructure with Amazon CloudFront content delivery network, while operating advanced features such as Bucket Versioning, Move Object, Cross-Region Replication (CRR), and performing standard resource cleanup.
+* Learn core concepts of Compute infrastructure on AWS, operational mechanisms of Amazon EC2 virtual servers, hardware architecture, processor generations, storage solutions (EBS, Instance Store), server bootstrap automation techniques with User Data/Metadata, and flexible scaling with EC2 Auto Scaling.
+* Practice object storage workflows with Amazon S3, deploy an end-to-end Static Website Hosting solution, apply security mechanisms (Block Public Access, Bucket Policies, ACLs), optimize latency and protect infrastructure with Amazon CloudFront content delivery network, while operating features such as Bucket Versioning, Move Object, Cross-Region Replication (CRR), and performing standard resource cleanup.
 
 ### Tasks to be carried out this week:
 | Day | Task Content | Start Date | Completion Date | Reference Material |
@@ -22,28 +22,28 @@ pre: " <b> 1.4. </b> "
 
 ### Week 4 Achievements:
 #### **Monday (10/26/2026):**
-* **AWS Compute Ecosystem Overview**: Acquired a comprehensive understanding of the compute portfolio on AWS, clearly distinguishing the specialized roles of Amazon EC2 vs. Amazon Lightsail, network file-sharing solutions (EFS, FSx), as well as workload migration mechanisms from on-premises to the cloud with AWS MGN.
-* **Elasticity & Cost Optimization**: Understood the fundamental nature of Elasticity in EC2 virtual servers compared to traditional physical hardware; Mastered cost optimization principles based on consumption-based pricing models and AWS's continuous hardware infrastructure innovations.
+* **AWS Compute Ecosystem Overview**: Learned about the compute portfolio on AWS, distinguishing the specialized roles of Amazon EC2 vs. Amazon Lightsail, network file-sharing solutions (EFS, FSx), as well as workload migration mechanisms from on-premises to the cloud with AWS MGN.
+* **Elasticity & Cost Optimization**: Understood the nature of Elasticity in EC2 virtual servers compared to traditional physical hardware; Learned cost optimization principles based on consumption-based pricing models and AWS's continuous hardware infrastructure updates.
 * **EC2 Instance Type Selection**: Analyzed and selected appropriate EC2 Instance Types based on workload requirements; Evaluated the technical and economic benefits of Intel, AMD, and ARM-based AWS Graviton processors (saving up to 40% in operational costs on Linux OS).
-* **EC2 Layered Architecture**: Mastered the layered architecture of EC2 from physical Hardware Nodes, Placement Options, Availability Zones, to resource isolation managed by Hypervisors.
+* **EC2 Layered Architecture**: Learned the layered architecture of EC2 from physical Hardware Nodes, Placement Options, Availability Zones, to resource isolation managed by Hypervisors.
 * **Instance Launch & Secure Access**: Successfully launched an EC2 instance and established secure administrative shell access via AWS Systems Manager Session Manager without exposing inbound management ports to the public internet.
 
 #### **Tuesday (10/27/2026):**
 * **Amazon Machine Image (AMI) & Golden Images**: Launched instances using AMIs; Understood internal structure of an AMI (operating system, root volume, launch permissions, and Block Device Mapping) alongside the security standardization role of enterprise Golden Images.
 * **Key Pair Authentication Mechanism**: Operated Key Pair authentication workflows; Clearly distinguished the security mechanisms between Linux (direct SSH using Private Key) and Windows (uploading Private Key to AWS Management Console to decrypt Administrator password before establishing RDP sessions).
-* **EBS Snapshot Backup Mechanism**: Mastered server backup mechanisms via Snapshots; Differentiated between Full Snapshots and Incremental Snapshots securely stored in Amazon S3.
+* **EBS Snapshot Backup Mechanism**: Learned server backup mechanisms via Snapshots; Differentiated between Full Snapshots and Incremental Snapshots stored in Amazon S3.
 * **Amazon EBS vs. Instance Store Storage Solutions**:
-  * **Amazon EBS**: Operates as an independent raw block storage device connected over a dedicated network (EBS Network), providing 99.999% availability via automatic replication across 3 storage nodes in an Availability Zone; Mastered EBS-Optimized instances and EBS Multi-Attach on Nitro hardware platforms.
+  * **Amazon EBS**: Operates as an independent raw block storage device connected over a dedicated network (EBS Network), providing 99.999% availability via automatic replication across 3 storage nodes in an Availability Zone; Learned about EBS-Optimized instances and EBS Multi-Attach on Nitro hardware platforms.
   * **Instance Store**: Analyzed the trade-off between ultra-high performance (millions of IOPS with NVMe drives directly attached to the host hardware) and ephemeral data characteristics; Identified proper use cases (caching, buffering, swap space) and the critical rule never to store persistent, irreplaceable data due to data loss upon instance Stop/Shutdown.
 * **EBS Volume Operations**: Successfully created volume snapshots, provisioned new EBS volumes, attached them to a running EC2 instance, and partitioned, formatted, and mounted the file system for OS usage.
 
 #### **Wednesday (10/28/2026):**
-* **EC2 Auto Scaling Principles**: Mastered the core principles of EC2 Auto Scaling; Learned how to define Scaling Policies to automatically scale capacity out or in based on dynamic workload thresholds, optimizing infrastructure costs while ensuring high availability.
-* **Auto Scaling Group & ELB Integration**: Understood seamless integration between Auto Scaling Groups and Elastic Load Balancing (ELB), enabling even traffic distribution and fault tolerance across multiple Availability Zones (Multi-AZ), with flexible purchasing options combining On-Demand and Spot Instances.
+* **EC2 Auto Scaling Principles**: Learned the core principles of EC2 Auto Scaling and how to define Scaling Policies to automatically scale capacity out or in based on dynamic workload thresholds, optimizing infrastructure costs while ensuring high availability.
+* **Auto Scaling Group & ELB Integration**: Understood integration between Auto Scaling Groups and Elastic Load Balancing (ELB), enabling even traffic distribution and fault tolerance across multiple Availability Zones (Multi-AZ), with flexible purchasing options combining On-Demand and Spot Instances.
 * **User Data & Metadata Automation Practice**: Successfully deployed User Data bootstrap scripts to automate Apache web server installation and service startup, queried instance Metadata directly from the instance CLI via link-local address, and observed automated scaling behaviors in a test environment.
 
 #### **Thursday (10/29/2026):**
-* **Amazon S3 Object Storage Architecture**: Mastered Amazon S3 object storage architecture offering 99.999999999% (11 9s) of durability, and analyzed key structural differences between top-level S3 Buckets and individual S3 Objects.
+* **Amazon S3 Object Storage Architecture**: Learned Amazon S3 object storage architecture offering 99.999999999% (11 9s) of durability, and analyzed key structural differences between top-level S3 Buckets and individual S3 Objects.
 * **S3 Storage Classes & Cost Optimization**: Understood characteristics and suitable workloads for each tier: S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier, and S3 Glacier Deep Archive to optimize long-term storage cost and performance.
 * **S3 Access Control & Security Governance**: Understood the 4 Block Public Access settings, differentiated Object Ownership modes (Bucket owner enforced disabling ACLs vs. Bucket owner preferred retaining ACL flexibility), and authored JSON-based Bucket Policies following least-privilege principles.
 * **Static Website Hosting Architecture**: Understood serverless static website hosting principles serving HTML, CSS, JavaScript, and assets; Defined roles of default index document `index.html`, custom error document `error.html`, and region-specific Website Endpoint URL structures.
@@ -51,6 +51,6 @@ pre: " <b> 1.4. </b> "
 #### **Friday (10/30/2026):**
 * **Amazon CloudFront Performance & Security Optimization**: Understood the role of Amazon CloudFront CDN in accelerating global content delivery and strengthening origin security.
 * **CloudFront Origin Security & Edge PoP Verification**: Configured S3 Bucket Policy granting access to CloudFront Service Principal while re-enabling all S3 Block Public Access settings to shield the origin; Inspected traffic routing via the `x-amz-cf-pop` HTTP response header (verifying edge PoPs such as `SGN50-P2` in Ho Chi Minh City or PoP in Hanoi).
-* **S3 Bucket Versioning & Accidental Deletion Protection**: Mastered S3 Bucket Versioning to track file revision history with unique Version IDs, recovered deleted files via Delete Markers, and implemented Lifecycle Policies to prune noncurrent versions for cost efficiency.
-* **Move Object & Cross-Region Replication (CRR)**: Mastered moving objects across buckets in the same Region, and implemented Amazon S3 Cross-Region Replication (CRR) from Singapore to N. Virginia (`us-east-1`) with Versioning enabled on both buckets and dedicated IAM Roles, fulfilling the Reliability and Cost Optimization pillars of the AWS Well-Architected Framework.
+* **S3 Bucket Versioning & Accidental Deletion Protection**: Practiced S3 Bucket Versioning to track file revision history with unique Version IDs, recovered deleted files via Delete Markers, and implemented Lifecycle Policies to prune noncurrent versions for cost efficiency.
+* **Move Object & Cross-Region Replication (CRR)**: Practiced moving objects across buckets in the same Region, and implemented Amazon S3 Cross-Region Replication (CRR) from Singapore to N. Virginia (`us-east-1`) with Versioning enabled on both buckets and dedicated IAM Roles, fulfilling the Reliability and Cost Optimization pillars of the AWS Well-Architected Framework.
 * **Completed Hands-on Labs & Resource Teardown**: Successfully completed the full sequence of hands-on labs and performed complete resource cleanup (emptying/deleting S3 buckets, disabling/deleting CloudFront distributions) to prevent unintended charges.

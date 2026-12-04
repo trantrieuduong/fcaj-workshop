@@ -8,8 +8,8 @@ pre: " <b> 1.1. </b> "
 
 ### Week 1 Objectives:
 
-* Master fundamental Cloud Computing concepts, operational philosophy, and AWS Global Infrastructure.
-* Proficiently create a real-world account, configure multi-layer identity security with AWS IAM & MFA, understand cost optimization methods with AWS Budgets, master the workflow with AWS Support, and adopt architectural self-assessment using the AWS Well-Architected Framework.
+* Learn fundamental Cloud Computing concepts, operational philosophy, and AWS Global Infrastructure.
+* Practice creating a real-world account, configuring multi-layer identity security with AWS IAM & MFA, learning cost optimization methods with AWS Budgets, the workflow with AWS Support, and architectural self-assessment using the AWS Well-Architected Framework.
 
 
 ### Tasks to be carried out this week:
@@ -25,24 +25,24 @@ pre: " <b> 1.1. </b> "
 ### Week 1 Achievements:
 
 #### **Monday (10/05/2026):**
-- **Grasped the core nature** of cloud computing as an on-demand IT resource delivery model over the Internet with flexible pay-as-you-go pricing.
+- **Learned the core nature** of cloud computing as an on-demand IT resource delivery model over the Internet with flexible pay-as-you-go pricing.
 - **Successfully registered and activated** a personal AWS account in a live environment, passed international credit/debit card verification, and understood the scope of the AWS Free Tier.
 
 #### **Tuesday (10/06/2026):**
-- **Mastered the layered structure** of AWS Global Infrastructure from physical Data Centers to Availability Zones (designed with fault isolation) and Regions (minimum 3 AZs connected via dedicated private networking).
-- **Enabled and secured** the Root account by configuring Virtual MFA; thoroughly understood account support channels when facing verification issues.
+- **Learned the layered structure** of AWS Global Infrastructure from physical Data Centers to Availability Zones (designed with fault isolation) and Regions (minimum 3 AZs connected via dedicated private networking).
+- **Enabled and secured** the Root account by configuring Virtual MFA; learned account support channels when facing verification issues.
 
 #### **Wednesday (10/07/2026):**
-- **Mastered identity governance principles** and access management with AWS IAM following the Principle of Least Privilege.
+- **Learned identity governance principles** and access management with AWS IAM following the Principle of Least Privilege.
 - **Successfully created** an IAM Group (`admin-group`) and an administrative delegate user (`admin-user`), minimizing the need for Root account sign-ins.
-- **Mastered credential management workflow**: generating, downloading, activating, and revoking/deleting Access Keys / Secret Access Keys for secure AWS CLI operations.
+- **Practiced the credential management workflow**: generating, downloading, activating, and revoking/deleting Access Keys / Secret Access Keys for secure AWS CLI operations.
 
 #### **Thursday (10/08/2026):**
-- **Mastered practical cost optimization techniques**: right-sizing resource capacity, automated resource start/stop schedules, adopting Serverless services, and flexibly combining On-Demand, Spot, Savings Plans, and Reserved Instances pricing models.
+- **Learned practical cost optimization techniques**: right-sizing resource capacity, automated resource start/stop schedules, adopting Serverless services, and flexibly combining On-Demand, Spot, Savings Plans, and Reserved Instances pricing models.
 - **Successfully configured automated cost monitoring** using AWS Budgets via templates and custom rules.
-- **Mastered the clean-up procedure** for created budgets after completing lab exercises to prevent unwanted charges or orphaned resources.
+- **Practiced the clean-up procedure** for created budgets after completing lab exercises to prevent unwanted charges or orphaned resources.
 
 #### **Friday (10/09/2026):**
 - **Clearly distinguished scope, cost, and response times** across 4 AWS Support plans: Basic, Developer, Business, and Enterprise; understood how to leverage AWS Trusted Advisor and Support API to improve operational efficiency.
 - **Successfully practiced operations** on AWS Support Center: properly classifying case types (Account, Quota, Technical), selecting Severity levels, and opening support tickets accurately.
-- **Studied and mastered the cloud architecture self-assessment methodology** using the 100+ questions of the AWS Well-Architected Framework, establishing a solid foundation for building standardized side projects aligned with AWS best practices.
+- **Studied the cloud architecture self-assessment methodology** using the 100+ questions of the AWS Well-Architected Framework to apply to side projects aligned with AWS best practices.

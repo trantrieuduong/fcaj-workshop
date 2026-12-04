@@ -8,8 +8,8 @@ pre: " <b> 1.1. </b> "
 
 ### Mục tiêu tuần 1:
 
-* Nắm vững các khái niệm nền tảng về Điện toán đám mây, triết lý vận hành và hạ tầng toàn cầu của AWS.
-* Thành thạo cách khởi tạo tài khoản thực tế, thiết lập bảo mật định danh nhiều lớp với AWS IAM & MFA, nắm rõ các phương pháp tối ưu hóa chi phí cùng dịch vụ AWS Budgets, hiểu rõ quy trình làm việc với AWS Support và phương pháp tự đánh giá kiến trúc bằng AWS Well-Architected Framework.
+* Tìm hiểu các khái niệm nền tảng về Điện toán đám mây, triết lý vận hành và hạ tầng toàn cầu của AWS.
+* Thực hành khởi tạo tài khoản thực tế, thiết lập bảo mật định danh nhiều lớp với AWS IAM & MFA, tìm hiểu các phương pháp tối ưu hóa chi phí cùng dịch vụ AWS Budgets, quy trình làm việc với AWS Support và cách tự đánh giá kiến trúc bằng AWS Well-Architected Framework.
 
 
 ### Các công việc cần triển khai trong tuần này:
@@ -25,24 +25,24 @@ pre: " <b> 1.1. </b> "
 ### Kết quả đạt được tuần 1:
 
 #### **Thứ Hai (05/10/2026):**
-- **Hiểu rõ bản chất** của điện toán đám mây là mô hình phân phối tài nguyên CNTT qua Internet với chính sách thanh toán linh hoạt theo mức sử dụng.
-- **Đăng ký và kích hoạt thành công** tài khoản AWS cá nhân trên môi trường thực tế, vượt qua các bước xác minh thẻ ngân hàng quốc tế và nắm vững phạm vi sử dụng của gói AWS Free Tier.
+- **Tìm hiểu bản chất** của điện toán đám mây là mô hình phân phối tài nguyên CNTT qua Internet với chính sách thanh toán linh hoạt theo mức sử dụng.
+- **Đăng ký và kích hoạt thành công** tài khoản AWS cá nhân trên môi trường thực tế, vượt qua các bước xác minh thẻ ngân hàng quốc tế và biết được phạm vi sử dụng của gói AWS Free Tier.
 
 #### **Thứ Ba (06/10/2026):**
-- **Nắm chắc cấu trúc phân lớp** của hạ tầng toàn cầu AWS từ Trung tâm dữ liệu vật lý đến Availability Zone (thiết kế cô lập lỗi) và Region (tối thiểu 3 AZ kết nối bằng đường truyền riêng biệt).
-- **Kích hoạt và bảo mật** tài khoản Root thông qua việc kích hoạt Virtual MFA; nắm vững các kênh hỗ trợ tài khoản khi gặp sự cố xác minh thông tin.
+- **Tìm hiểu cấu trúc phân lớp** của hạ tầng toàn cầu AWS từ Trung tâm dữ liệu vật lý đến Availability Zone (thiết kế cô lập lỗi) và Region (tối thiểu 3 AZ kết nối bằng đường truyền riêng biệt).
+- **Kích hoạt và bảo mật** tài khoản Root thông qua việc kích hoạt Virtual MFA; biết các kênh hỗ trợ tài khoản khi gặp sự cố xác minh thông tin.
 
 #### **Thứ Tư (07/10/2026):**
-- **Nắm vững nguyên lý quản trị định danh** và phân quyền truy cập của dịch vụ AWS IAM theo nguyên tắc đặc quyền tối thiểu (*Least Privilege*).
+- **Tìm hiểu nguyên lý quản trị định danh** và phân quyền truy cập của dịch vụ AWS IAM theo nguyên tắc đặc quyền tối thiểu (*Least Privilege*).
 - **Khởi tạo thành công** IAM Group (`admin-group`) và tài khoản quản trị viên phụ trợ (`admin-user`), hạn chế tối đa việc đăng nhập bằng tài khoản Root.
-- **Làm chủ quy trình quản lý thông tin xác thực**: tạo, tải về, kích hoạt và thu hồi/xóa Access Key / Secret Access Key phục vụ tương tác an toàn qua AWS CLI.
+- **Thực hành quy trình quản lý thông tin xác thực**: tạo, tải về, kích hoạt và thu hồi/xóa Access Key / Secret Access Key phục vụ tương tác an toàn qua AWS CLI.
 
 #### **Thứ Năm (08/10/2026):**
-- **Nắm vững các phương thức tối ưu hóa chi phí** thực tế: lựa chọn cấu hình vừa đủ tải (*right-sizing*), tắt bật tài nguyên tự động, áp dụng dịch vụ Serverless và kết hợp linh hoạt giữa các mô hình thanh toán On-Demand, Spot, Savings Plans, Reserved Instances.
+- **Tìm hiểu các phương thức tối ưu hóa chi phí** thực tế: lựa chọn cấu hình vừa đủ tải (*right-sizing*), tắt bật tài nguyên tự động, áp dụng dịch vụ Serverless và kết hợp linh hoạt giữa các mô hình thanh toán On-Demand, Spot, Savings Plans, Reserved Instances.
 - **Thiết lập thành công hệ thống giám sát chi phí tự động** với AWS Budgets bằng template và custom.
-- **Nắm vững quy trình** dọn dẹp ngân sách (*Clean Up*) sau khi hoàn thành bài thực hành.
+- **Thực hành quy trình** dọn dẹp ngân sách (*Clean Up*) sau khi hoàn thành bài thực hành.
 
 #### **Thứ Sáu (09/10/2026):**
 - **Phân biệt rõ ràng phạm vi, chi phí và thời gian đáp ứng** của 4 gói hỗ trợ: Basic, Developer, Business và Enterprise; hiểu cách ứng dụng AWS Trusted Advisor và Support API để nâng cao hiệu quả vận hành.
 - **Thực hành thành công** các thao tác trên AWS Support Center: phân loại đúng nhóm yêu cầu (Account, Quota, Technical), lựa chọn mức độ nghiêm trọng (*Severity*) và tạo ticket hỗ trợ chuẩn xác.
-- **Nghiên cứu và nắm vững phương pháp tự đánh giá kiến trúc** hệ thống đám mây thông qua bộ hơn 100 câu hỏi của AWS Well-Architected Framework, tạo nền tảng vững chắc để xây dựng các dự án cá nhân (*side projects*) theo chuẩn thực tế của AWS.
+- **Nghiên cứu phương pháp tự đánh giá kiến trúc** hệ thống đám mây thông qua bộ hơn 100 câu hỏi của AWS Well-Architected Framework để áp dụng cho các dự án cá nhân (*side projects*) theo chuẩn thực tế của AWS.

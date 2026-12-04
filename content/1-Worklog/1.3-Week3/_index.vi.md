@@ -9,10 +9,10 @@ pre: " <b> 1.3. </b> "
 
 ### Mục tiêu tuần 3:
 
-* Thành thạo các giải pháp kết nối mạng nâng cao Multi-VPC và Hybrid Networking. Khởi tạo và cấu hình VPC Peering kết nối liên VPC, cập nhật bảng định tuyến và điều chỉnh NACL.
-* Hiểu rõ bản chất các công nghệ kết nối AWS Site-to-Site VPN, AWS Direct Connect, Transit Gateway và dịch vụ cân bằng tải Elastic Load Balancing (ELB).
+* Thực hành các giải pháp kết nối mạng nâng cao Multi-VPC và Hybrid Networking. Khởi tạo và cấu hình VPC Peering kết nối liên VPC, cập nhật bảng định tuyến và điều chỉnh NACL.
+* Tìm hiểu các công nghệ kết nối AWS Site-to-Site VPN, AWS Direct Connect, Transit Gateway và dịch vụ cân bằng tải Elastic Load Balancing (ELB).
 * Xây dựng hệ thống phân giải tên miền lai Hybrid DNS bằng Amazon Route 53 Resolver (Inbound/Outbound Endpoints & Rules).
-* Thành thạo quy trình kiểm thử hai chiều và dọn dẹp tài nguyên an toàn.
+* Thực hành quy trình kiểm thử hai chiều và dọn dẹp tài nguyên an toàn.
 
 ### Các công việc cần triển khai trong tuần này:
 | Thứ | Nội dung công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
@@ -25,7 +25,7 @@ pre: " <b> 1.3. </b> "
 
 ### Kết quả đạt được tuần 3:
 #### **Thứ Hai (19/10/2026):**
-* **VPC Peering**: Hiểu rõ VPC Peering là kết nối mạng 1-1 riêng tư giữa 2 VPC trên hạ tầng mạng nội bộ AWS. Dải IP CIDR giữa 2 VPC tuyệt đối không được chồng lấp và không có tính chất bắc cầu (Non-transitive routing).
+* **VPC Peering**: VPC Peering là kết nối mạng 1-1 riêng tư giữa 2 VPC trên hạ tầng mạng nội bộ AWS. Dải IP CIDR giữa 2 VPC tuyệt đối không được chồng lấp và không có tính chất bắc cầu (Non-transitive routing).
 * **Triển khai thành công hạ tầng Multi-VPC**: Sử dụng CloudFormation tạo nhanh `MyVPC` (`172.31.0.0/16`) và `HG VPC` (`10.10.0.0/16`).
 * **Khởi tạo và thiết lập định tuyến Peering**: Tạo Peering Connection, chấp nhận yêu cầu kết nối, đồng thời bổ sung quy tắc định tuyến chéo vào bảng định tuyến của cả 2 VPC (Route Table `MyVPC` trỏ dải `10.10.0.0/16` về Peering ID; Route Table `HG VPC` trỏ dải `172.31.0.0/16` về Peering ID).
 
@@ -37,7 +37,7 @@ pre: " <b> 1.3. </b> "
 #### **Thứ Tư (21/10/2026):**
 * **Hybrid Networking**: Phân biệt rõ ràng giữa AWS Site-to-Site VPN (kết nối mã hóa IPSec qua Internet) và AWS Direct Connect (đường truyền vật lý riêng biệt, độ trễ thấp 20-30ms tại Việt Nam qua các đối tác Viettel/FPT/CMC).
 * **AWS Transit Gateway**: Transit Gateway như một Hub trung tâm kết nối hàng nghìn VPC và mạng On-premises, giúp loại bỏ sự phức tạp của mạng lưới VPC Peering dạng Mesh.
-* **Elastic Load Balancing (ELB)**: Phân biệt phạm vi hoạt động và trường hợp sử dụng của 4 loại Load Balancer: ALB (Layer 7 - Web/App, Path Routing), NLB (Layer 4 - Hiệu năng cực cao, Static IP), GLB (Layer 3 - Tường lửa bảo mật bên thứ ba), và CLB (Thế hệ cũ). Nắm vững tính năng Sticky Sessions (Section Affinity) và Health Checks.
+* **Elastic Load Balancing (ELB)**: Phân biệt phạm vi hoạt động và trường hợp sử dụng của 4 loại Load Balancer: ALB (Layer 7 - Web/App, Path Routing), NLB (Layer 4 - Hiệu năng cực cao, Static IP), GLB (Layer 3 - Tường lửa bảo mật bên thứ ba), và CLB (Thế hệ cũ), cùng với tính năng Sticky Sessions (Section Affinity) và Health Checks.
 
 #### **Thứ Năm (22/10/2026):**
 * **Hybrid DNS**: Route 53 Resolver đóng vai trò cầu nối DNS giữa môi trường đám mây AWS và môi trường On-premises.
@@ -46,5 +46,5 @@ pre: " <b> 1.3. </b> "
 
 #### **Thứ Sáu (23/10/2026):**
 * **Kiểm thử phân giải Tên miền Hybrid hai chiều**: Đăng nhập RDP vào máy chủ Windows RDGW, thực thi thành công lệnh `nslookup onprem.example.com` và `ping onprem.example.com`. Tên miền được phân giải chính xác sang địa chỉ IP nội bộ (`10.0.3.x`) qua DNS Server của VPC (`10.0.0.2`), đạt tỷ lệ phản hồi 100%.
-* **Nắm vững quy trình dọn dẹp tài nguyên đính kèm ENI**: Nắm vững thứ tự gỡ bỏ tài nguyên theo đúng luồng phụ thuộc (Disassociate Rule -> Xóa Endpoints -> Xóa Directory -> Xóa Stacks).
+* **Thực hành quy trình dọn dẹp tài nguyên đính kèm ENI**: Thực hiện đúng thứ tự gỡ bỏ tài nguyên theo luồng phụ thuộc (Disassociate Rule -> Xóa Endpoints -> Xóa Directory -> Xóa Stacks).
 * **Hoàn tất dọn dẹp sạch sẽ tài nguyên**: Xóa thành công toàn bộ tài nguyên Lab 10, đảm bảo tài khoản AWS không phát sinh chi phí ngoài ý muốn, sẵn sàng cho các Module tiếp theo.

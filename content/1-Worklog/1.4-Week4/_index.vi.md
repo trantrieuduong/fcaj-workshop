@@ -8,8 +8,8 @@ pre: " <b> 1.4. </b> "
 
 ### Mục tiêu tuần 4:
 
-* Nắm vững các khái niệm cốt lõi về hạ tầng tính toán (Compute) trên AWS, cơ chế vận hành máy chủ ảo Amazon EC2, kiến trúc phần cứng, các thế hệ vi xử lý, giải pháp lưu trữ (EBS, Instance Store), kỹ thuật tự động hóa khởi tạo máy chủ với User Data/Metadata và khả năng co giãn linh hoạt với EC2 Auto Scaling.
-* Thành thạo quy trình lưu trữ đối tượng với Amazon S3, triển khai hoàn chỉnh giải pháp Static Website Hosting, áp dụng các cơ chế bảo mật nghiêm ngặt (Block Public Access, Bucket Policies, ACLs), tối ưu hóa tốc độ và bảo vệ hạ tầng với mạng phân phối nội dung Amazon CloudFront, đồng thời vận hành các tính năng nâng cao như Bucket Versioning, Di chuyển đối tượng (Move Object), Sao chép liên vùng (Cross-Region Replication - CRR) và thực hành dọn dẹp tài nguyên.
+* Tìm hiểu các khái niệm cốt lõi về hạ tầng tính toán (Compute) trên AWS, cơ chế vận hành máy chủ ảo Amazon EC2, kiến trúc phần cứng, các thế hệ vi xử lý, giải pháp lưu trữ (EBS, Instance Store), kỹ thuật tự động hóa khởi tạo máy chủ với User Data/Metadata và khả năng co giãn linh hoạt với EC2 Auto Scaling.
+* Thực hành quy trình lưu trữ đối tượng với Amazon S3, triển khai giải pháp Static Website Hosting, áp dụng các cơ chế bảo mật (Block Public Access, Bucket Policies, ACLs), tối ưu hóa tốc độ và bảo vệ hạ tầng với mạng phân phối nội dung Amazon CloudFront, đồng thời vận hành các tính năng như Bucket Versioning, Di chuyển đối tượng (Move Object), Sao chép liên vùng (Cross-Region Replication - CRR) và dọn dẹp tài nguyên.
 
 ### Các công việc cần triển khai trong tuần này:
 | Thứ | Nội dung công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
@@ -25,13 +25,13 @@ pre: " <b> 1.4. </b> "
 - Nắm tổng thể về danh mục dịch vụ tính toán trên đám mây AWS, phân biệt rõ vai trò chuyên biệt của Amazon EC2 so với Amazon Lightsail, các giải pháp chia sẻ dữ liệu tệp qua mạng (EFS, FSx) cũng như cơ chế di chuyển khối lượng công việc từ on-premises lên đám mây với AWS MGN.
 - Hiểu bản chất Elasticity của máy chủ ảo EC2 so với máy chủ vật lý truyền thống; Nắm rõ nguyên tắc tối ưu hóa chi phí dựa trên mô hình định giá tiêu thụ thực tế và lộ trình cam kết của AWS về việc nâng cấp hạ tầng phần cứng theo thời gian.
 - Phân tích và lựa chọn chính xác các EC2 Instance Type dựa trên yêu cầu khối lượng công việc; Đánh giá được ưu thế kinh tế kỹ thuật của các dòng vi xử lý Intel, AMD và vi kiến trúc ARM AWS Graviton (tiết kiệm đến 40% chi phí vận hành trên hệ điều hành Linux).
-- Nắm chắc kiến trúc phân tầng của EC2 từ lớp vật lý Hardware Node, tùy chọn vị trí phân bổ máy chủ Placement Options, vùng sẵn sàng Availability Zone đến vai trò quản lý tài nguyên của các lớp ảo hóa Hypervisor.
+- Tìm hiểu kiến trúc phân tầng của EC2 từ lớp vật lý Hardware Node, tùy chọn vị trí phân bổ máy chủ Placement Options, vùng sẵn sàng Availability Zone đến vai trò quản lý tài nguyên của các lớp ảo hóa Hypervisor.
 - Khởi tạo thành công máy chủ ảo EC2 và thiết lập kênh kết nối an toàn vào hệ điều hành thông qua công cụ AWS Systems Manager Session Manager mà không cần mở cổng quản trị mạng ra bên ngoài.
 
 ### Thứ Ba (27/10/2026):
 - Khởi tạo máy chủ thông qua Amazon Machine Image (AMI); Cấu trúc bên trong của một AMI (hệ điều hành, phân vùng root, phân quyền truy cập và bảng ánh xạ thiết bị khối Block Device Mapping) cũng như vai trò chuẩn hóa an ninh của mô hình Golden Image trong doanh nghiệp.
 - Vận hành cơ chế xác thực đăng nhập qua cặp khóa Key Pair; Phân biệt rõ sự khác biệt trong quy trình đăng nhập bảo mật giữa môi trường Linux (kết nối SSH bằng tệp Private Key) và môi trường Windows (gửi tệp Private Key lên AWS Management Console để giải mã mật khẩu tài khoản quản trị Administrator trước khi mở kết nối RDP).
-- Hiểu rõ cơ chế bảo vệ và sao lưu dữ liệu máy chủ qua Snapshot; Quy trình vận hành giữa Full Snapshot và Incremental Snapshot được lưu trữ trên nền tảng Amazon S3.
+- Tìm hiểu cơ chế bảo vệ và sao lưu dữ liệu máy chủ qua Snapshot; Quy trình vận hành giữa Full Snapshot và Incremental Snapshot được lưu trữ trên nền tảng Amazon S3.
 - Phân biệt 2 giải pháp lưu trữ cốt lõi gắn kèm EC2:
   - Dịch vụ Amazon EBS: Hoạt động như một thiết bị khối thô độc lập, kết nối với máy chủ qua kênh mạng chuyên biệt (EBS Network), đảm bảo độ sẵn sàng 99.999% nhờ cơ chế tự động nhân bản qua 3 nút lưu trữ trong một Availability Zone; Nắm rõ các cấu hình tối ưu hiệu năng (EBS-Optimized) và tính năng kết nối đa máy chủ EBS Multi-Attach trên nền tảng phần cứng Nitro.
   - Lưu trữ tạm thời Instance Store: Sự đánh đổi giữa hiệu năng xử lý (hàng triệu IOPS với ổ NVMe gắn trực tiếp trên phần cứng) và tính chất tạm thời (Ephemeral) của dữ liệu; Xác định đúng các kịch bản áp dụng thực tế (bộ nhớ đệm cache, vùng đệm buffer, phân vùng hoán đổi swap) và nguyên tắc không lưu trữ dữ liệu lâu dài không thể tái tạo trên phân vùng này do nguy cơ mất trắng khi thực hiện lệnh dừng (Stop/Shutdown) máy chủ.
@@ -44,7 +44,7 @@ pre: " <b> 1.4. </b> "
 
 ### Thứ Năm (29/10/2026):
 - Kiến trúc lưu trữ đối tượng của Amazon S3 với độ bền thiết kế tiêu chuẩn 11 số 9 (99.999999999%) và phân tích chi tiết sự khác biệt cốt lõi giữa vùng chứa S3 Bucket và đối tượng S3 Object.
-- Nắm chắc các đặc tính và kịch bản áp dụng của từng lớp lưu trữ S3: S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier và S3 Glacier Deep Archive nhằm tối ưu hóa chi phí và hiệu năng lưu trữ dài hạn.
+- Tìm hiểu các đặc tính và kịch bản áp dụng của từng lớp lưu trữ S3: S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier và S3 Glacier Deep Archive nhằm tối ưu hóa chi phí và hiệu năng lưu trữ dài hạn.
 - Hiểu cơ chế của 4 tùy chọn trong Block Public Access, phân biệt cơ chế quyền sở hữu đối tượng Object Ownership (Bucket owner enforced tắt hoàn toàn ACLs vs. Bucket owner preferred duy trì tính linh hoạt của ACLs), cũng như cách viết Bucket Policy định dạng JSON theo nguyên tắc đặc quyền tối thiểu.
 - Nguyên lý hoạt động của tính năng Static Website Hosting: Cơ chế phân phối trực tiếp mã nguồn web tĩnh (HTML, CSS, JavaScript, hình ảnh) không cần máy chủ xử lý, xác định vai trò của tệp trang chủ mặc định `index.html`, trang thông báo lỗi tùy biến `error.html` và cấu trúc định danh của Website Endpoint theo từng vùng.
 
@@ -52,5 +52,5 @@ pre: " <b> 1.4. </b> "
 - Hiểu vai trò của mạng phân phối nội dung Amazon CloudFront trong việc tối ưu hóa hiệu năng và củng cố bảo mật cho hệ thống.
 - Thiết lập Bucket Policy cấp quyền cho CloudFront Service Principal, đồng thời kích hoạt lại tính năng Block all public access trên S3 để bảo vệ dữ liệu gốc; Phương pháp kiểm tra định tuyến lưu lượng qua tiêu đề phản hồi `x-amz-cf-pop` (nhận diện chính xác PoP biên tại TP. Hồ Chí Minh `SGN50-P2` hoặc PoP tại Hà Nội).
 - Cơ chế vận hành của tính năng S3 Bucket Versioning: Quản lý lịch sử thay đổi của tệp qua các Version ID duy nhất, cơ chế phục hồi dữ liệu khi bị xóa nhầm nhờ đánh dấu Delete Marker và giải pháp dọn dẹp phiên bản cũ qua Lifecycle Policy để kiểm soát chi phí.
-- Nắm chắc quy trình di chuyển dữ liệu (Move Object) giữa các bucket cùng Region và cơ chế sao chép liên vùng Amazon S3 Cross-Region Replication (CRR): Hiểu yêu cầu bắt buộc phải bật Versioning trên cả hai bucket, cấu hình IAM Role phân quyền sao chép tự động bất đồng bộ từ Singapore sang N. Virginia (`us-east-1`) nhằm củng cố trụ cột Độ tin cậy (Reliability) và tối ưu hóa chi phí lưu trữ theo khuyến nghị của AWS Well-Architected Framework.
+- Thực hành quy trình di chuyển dữ liệu (Move Object) giữa các bucket cùng Region và cơ chế sao chép liên vùng Amazon S3 Cross-Region Replication (CRR): Tìm hiểu yêu cầu bắt buộc phải bật Versioning trên cả hai bucket, cấu hình IAM Role phân quyền sao chép tự động bất đồng bộ từ Singapore sang N. Virginia (`us-east-1`) nhằm tăng Độ tin cậy (Reliability) và tối ưu hóa chi phí lưu trữ theo khuyến nghị của AWS Well-Architected Framework.
 - Hoàn thành chuỗi bài thực hành và dọn dẹp tài nguyên.

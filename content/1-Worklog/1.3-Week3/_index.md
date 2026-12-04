@@ -8,10 +8,10 @@ pre: " <b> 1.3. </b> "
 
 ### Week 3 Objectives:
 
-* Master advanced Multi-VPC and Hybrid Networking connectivity solutions. Create and configure VPC Peering for inter-VPC communication, update Route Tables, and adjust NACLs.
-* Thoroughly understand the core mechanisms of AWS Site-to-Site VPN, AWS Direct Connect, Transit Gateway, and Elastic Load Balancing (ELB).
+* Practice advanced Multi-VPC and Hybrid Networking connectivity solutions. Create and configure VPC Peering for inter-VPC communication, update Route Tables, and adjust NACLs.
+* Learn the core mechanisms of AWS Site-to-Site VPN, AWS Direct Connect, Transit Gateway, and Elastic Load Balancing (ELB).
 * Build a Hybrid DNS resolution system using Amazon Route 53 Resolver (Inbound/Outbound Endpoints & Rules).
-* Master two-way testing workflows and safe resource teardown procedures.
+* Practice two-way testing workflows and safe resource teardown procedures.
 
 ### Tasks to be carried out this week:
 | Day | Task Content | Start Date | Completion Date | Reference Material |
@@ -24,7 +24,7 @@ pre: " <b> 1.3. </b> "
 
 ### Week 3 Achievements:
 #### **Monday (10/19/2026):**
-* **VPC Peering**: Thoroughly understood VPC Peering as a private 1-to-1 network connection between 2 VPCs across AWS internal network infrastructure. CIDR IP blocks between the two VPCs must not overlap and non-transitive routing applies.
+* **VPC Peering**: Understood VPC Peering as a private 1-to-1 network connection between 2 VPCs across AWS internal network infrastructure. CIDR IP blocks between the two VPCs must not overlap and non-transitive routing applies.
 * **Successfully deployed Multi-VPC infrastructure**: Used CloudFormation to quickly provision `MyVPC` (`172.31.0.0/16`) and `HG VPC` (`10.10.0.0/16`).
 * **Created and configured Peering routing**: Created Peering Connection, accepted the connection request, and added cross-routing rules to Route Tables of both VPCs (`MyVPC` Route Table pointing `10.10.0.0/16` to Peering ID; `HG VPC` Route Table pointing `172.31.0.0/16` to Peering ID).
 
@@ -35,8 +35,8 @@ pre: " <b> 1.3. </b> "
 
 #### **Wednesday (10/21/2026):**
 * **Hybrid Networking**: Clearly distinguished between AWS Site-to-Site VPN (IPsec encrypted connection over the public Internet) and AWS Direct Connect (dedicated physical line, low latency of 20-30ms in Vietnam via partners Viettel/FPT/CMC).
-* **AWS Transit Gateway**: Grasped Transit Gateway as a central Hub connecting thousands of VPCs and On-premises networks, eliminating the complexity of mesh VPC Peering topologies.
-* **Elastic Load Balancing (ELB)**: Differentiated operational scope and use cases for 4 Load Balancer types: ALB (Layer 7 - Web/App, Path Routing), NLB (Layer 4 - Ultra-high performance, Static IP), GLB (Layer 3 - Third-party security firewalls), and CLB (Legacy). Mastered Sticky Sessions (Session Affinity) and Health Checks.
+* **AWS Transit Gateway**: Learned Transit Gateway as a central Hub connecting thousands of VPCs and On-premises networks, eliminating the complexity of mesh VPC Peering topologies.
+* **Elastic Load Balancing (ELB)**: Differentiated operational scope and use cases for 4 Load Balancer types: ALB (Layer 7 - Web/App, Path Routing), NLB (Layer 4 - Ultra-high performance, Static IP), GLB (Layer 3 - Third-party security firewalls), and CLB (Legacy), along with Sticky Sessions (Session Affinity) and Health Checks.
 
 #### **Thursday (10/22/2026):**
 * **Hybrid DNS**: Understood Route 53 Resolver as a DNS bridge between AWS cloud environment and On-premises environment.
@@ -45,5 +45,5 @@ pre: " <b> 1.3. </b> "
 
 #### **Friday (10/23/2026):**
 * **Tested two-way Hybrid DNS resolution**: Logged in via RDP to the Windows RDGW server, successfully executed `nslookup onprem.example.com` and `ping onprem.example.com`. The domain name accurately resolved to the internal IP address (`10.0.3.x`) through the VPC DNS Server (`10.0.0.2`), achieving 100% response rate.
-* **Mastered teardown workflow for ENI-attached resources**: Mastered the exact deletion sequence based on dependencies (Disassociate Rule -> Delete Endpoints -> Delete Directory -> Delete Stacks).
+* **Practiced teardown workflow for ENI-attached resources**: Followed the exact deletion sequence based on dependencies (Disassociate Rule -> Delete Endpoints -> Delete Directory -> Delete Stacks).
 * **Completed clean resource teardown**: Successfully cleaned up all Lab 10 resources, ensuring no unexpected costs were incurred on the AWS account and ready for upcoming modules.

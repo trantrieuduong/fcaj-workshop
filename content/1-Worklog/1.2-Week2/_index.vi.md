@@ -10,8 +10,8 @@ pre: " <b> 1.2. </b> "
 
 ### Mục tiêu tuần 2:
 
-* Nắm vững kiến thức cốt lõi về Amazon Virtual Private Cloud (VPC), cơ chế phân chia địa chỉ IP (CIDR, Subnets), định tuyến lưu lượng (Route Tables), kết nối Internet hai chiều với Internet Gateway (IGW) và một chiều với NAT Gateway.
-* Thành thạo việc thiết lập cơ chế bảo mật hai lớp với Security Groups và Network ACLs. Triển khai máy chủ EC2 trong các vùng mạng Public/Private và thiết lập truy cập an toàn thông qua EC2 Instance Connect Endpoint (EICE).
+* Tìm hiểu các kiến thức cốt lõi về Amazon Virtual Private Cloud (VPC), cơ chế phân chia địa chỉ IP (CIDR, Subnets), định tuyến lưu lượng (Route Tables), kết nối Internet hai chiều với Internet Gateway (IGW) và một chiều với NAT Gateway.
+* Thực hành thiết lập cơ chế bảo mật hai lớp với Security Groups và Network ACLs. Triển khai máy chủ EC2 trong các vùng mạng Public/Private và thiết lập truy cập an toàn thông qua EC2 Instance Connect Endpoint (EICE).
 
 ### Các công việc cần triển khai trong tuần này:
 | Thứ | Nội dung công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
@@ -25,27 +25,27 @@ pre: " <b> 1.2. </b> "
 
 ### Kết quả đạt được tuần 2:
 #### **Thứ Hai (12/10/2026):**
-* **Nắm vững định nghĩa và bản chất của Amazon VPC**: Hiểu rõ VPC là một phân đoạn mạng riêng ảo độc lập về mặt logic trên AWS, giúp cô lập tài nguyên, chủ động trong việc thiết lập cấu hình mạng.
-* **Thành thạo nguyên tắc quy hoạch địa chỉ IP**: Nắm rõ cách đặt dải CIDR block (khuyên dùng dải `/16` cho VPC) và ghi nhớ quy tắc AWS luôn giữ lại 5 địa chỉ IP trong mỗi Subnet (Network, Router, DNS, Reserved, Broadcast) để phục vụ cho hệ thống mạng bên dưới.
-* **Phân biệt mô hình mạng đa AZ (Multi-AZ)**: Hiểu rõ mỗi Subnet bắt buộc phải nằm gọn trong một Availability Zone (AZ) cụ thể. Việc triển khai tài nguyên rải đều trên nhiều AZ là tiêu chuẩn vàng để đạt độ sẵn sàng cao (High Availability).
+* **Tìm hiểu định nghĩa và bản chất của Amazon VPC**: VPC là một phân đoạn mạng riêng ảo độc lập về mặt logic trên AWS, giúp cô lập tài nguyên, chủ động trong việc thiết lập cấu hình mạng.
+* **Áp dụng nguyên tắc quy hoạch địa chỉ IP**: Biết cách đặt dải CIDR block (khuyên dùng dải `/16` cho VPC) và quy tắc AWS luôn giữ lại 5 địa chỉ IP trong mỗi Subnet (Network, Router, DNS, Reserved, Broadcast) để phục vụ cho hệ thống mạng bên dưới.
+* **Phân biệt mô hình mạng đa AZ (Multi-AZ)**: Mỗi Subnet bắt buộc phải nằm gọn trong một Availability Zone (AZ) cụ thể. Việc triển khai tài nguyên rải đều trên nhiều AZ giúp đạt độ sẵn sàng cao (High Availability).
 * **Khởi tạo thành công hạ tầng VPC nền tảng**: Đã tự tay tạo VPC, tạo 4 Subnet (2 Public, 2 Private rải đều trên 2 AZ), bật tính năng Auto-assign Public IP cho Public Subnet và quan sát trực quan hóa liên kết tài nguyên trên VPC Resource Map.
 
 #### **Thứ Ba (13/10/2026):**
-* **Làm chủ cơ chế định tuyến với Route Table**: Phân biệt được Default Main Route Table (chỉ chứa tuyến `local` để kết nối nội bộ VPC) và Custom Route Table. Hiểu nguyên lý hoạt động của quy tắc định tuyến ưu tiên theo dải IP prefix hẹp nhất (Longest Prefix Match).
-* **Nắm chắc vai trò của Internet Gateway (IGW)**: Hiểu rõ IGW là cổng giao tiếp 2 chiều giữa VPC và Internet, không bị giới hạn băng thông, tự động chịu lỗi và thực hiện ánh xạ NAT 1-1 giữa Public IP và Private IP của máy chủ.
+* **Tìm hiểu cơ chế định tuyến với Route Table**: Phân biệt được Default Main Route Table (chỉ chứa tuyến `local` để kết nối nội bộ VPC) và Custom Route Table, cũng như nguyên lý hoạt động của quy tắc định tuyến ưu tiên theo dải IP prefix hẹp nhất (Longest Prefix Match).
+* **Tìm hiểu vai trò của Internet Gateway (IGW)**: IGW là cổng giao tiếp 2 chiều giữa VPC và Internet, không bị giới hạn băng thông, tự động chịu lỗi và thực hiện ánh xạ NAT 1-1 giữa Public IP và Private IP của máy chủ.
 * **Cấu hình thành công mạng Public Subnet**: Đã tạo thành công Internet Gateway, đính kèm vào VPC, tạo `public-route-table` với tuyến `0.0.0.0/0` trỏ về IGW và liên kết chính xác với các Public Subnets.
 
 #### **Thứ Tư (14/10/2026):**
-* **Thành thạo cơ chế bảo mật hai lớp trên AWS**: So sánh và áp dụng nhuần nhuyễn Security Group và Network ACL.
-* **Nắm vững đặc tính Stateful vs Stateless**: Hiểu tính chất Stateful của Security Group (Inbound được Allow thì Outbound tự động được mở) giúp đơn giản hóa cấu hình, trái ngược với Stateless của NACL đòi hỏi phải cấu hình thủ công cả hai chiều Inbound và Outbound.
+* **Thực hành cơ chế bảo mật hai lớp trên AWS**: So sánh và áp dụng Security Group và Network ACL.
+* **Phân biệt đặc tính Stateful vs Stateless**: Tính chất Stateful của Security Group (Inbound được Allow thì Outbound tự động được mở) giúp đơn giản hóa cấu hình, trái ngược với Stateless của NACL đòi hỏi phải cấu hình thủ công cả hai chiều Inbound và Outbound.
 * **Triển khai mô hình Security Group phân lớp**: Tạo thành công `web-public-sg` cho tầng Web và `db-private-sg` cho tầng Database. Áp dụng kỹ thuật Chained Security Group (chỉ cho phép truy cập DB từ những máy chủ đính kèm `web-public-sg`), nâng cao tối đa độ an ninh cho hệ thống.
 
 #### **Thứ Năm (15/10/2026):**
-* **Hiểu rõ vai trò của Elastic Network Interface (ENI)**: Nắm chắc nguyên lý địa chỉ IP (Private IP và Public IP) được gán trực tiếp vào card mạng ảo ENI chứ không đính kèm cứng vào bản thân máy chủ EC2, cho phép tháo gỡ và di chuyển ENI linh hoạt khi gặp sự cố.
-* **Thành thạo quy trình triển khai máy chủ đa tầng**: Khởi tạo thành công máy chủ `web-server` trong Public Subnet và `db-server` trong Private Subnet với các cấu hình Key Pair, Security Group và IP tương ứng.
-* **Làm chủ phương pháp truy cập qua Bastion Host**: Đăng nhập SSH thành công từ máy tính cá nhân vào `web-server` (Public IP), sau đó chuyển tiếp kết nối SSH an toàn vào `db-server` (Private IP) qua mạng nội bộ VPC.
+* **Tìm hiểu vai trò của Elastic Network Interface (ENI)**: Địa chỉ IP (Private IP và Public IP) được gán trực tiếp vào card mạng ảo ENI chứ không đính kèm cứng vào bản thân máy chủ EC2, cho phép tháo gỡ và di chuyển ENI linh hoạt khi gặp sự cố.
+* **Thực hành quy trình triển khai máy chủ đa tầng**: Khởi tạo thành công máy chủ `web-server` trong Public Subnet và `db-server` trong Private Subnet với các cấu hình Key Pair, Security Group và IP tương ứng.
+* **Thực hành phương pháp truy cập qua Bastion Host**: Đăng nhập SSH thành công từ máy tính cá nhân vào `web-server` (Public IP), sau đó chuyển tiếp kết nối SSH an toàn vào `db-server` (Private IP) qua mạng nội bộ VPC.
 
 #### **Thứ Sáu (16/10/2026):**
-* **Thành thạo giải pháp NAT Gateway cho Private Subnet**: Nắm vững cách NAT Gateway chuyển đổi địa chỉ IP nguồn thành Elastic IP của NAT Gateway.
+* **Tìm hiểu giải pháp NAT Gateway cho Private Subnet**: Cách NAT Gateway chuyển đổi địa chỉ IP nguồn thành Elastic IP của NAT Gateway.
 * **Triển khai và kiểm thử NAT Gateway thành công**: Xin cấp phát Elastic IP, khởi tạo NAT Gateway tại Public Subnet, cấu hình `private-route-table` trỏ `0.0.0.0/0` tới NAT Gateway và kiểm thử lệnh `ping amazon.com` thành công từ máy chủ `db-server` trong Private Subnet.
-* **Làm chủ EC2 Instance Connect Endpoint (EICE)**: Hiểu rõ lợi ích vượt trội của EICE (loại bỏ chi phí duy trì Bastion Host, không cần gán Public IP, quản lý quyền bằng IAM Policy). Khởi tạo thành công EICE và thực hiện kết nối SSH an toàn vào máy chủ Private trực tiếp từ CLI/Console.
+* **Sử dụng EC2 Instance Connect Endpoint (EICE)**: Biết được lợi ích của EICE (loại bỏ chi phí duy trì Bastion Host, không cần gán Public IP, quản lý quyền bằng IAM Policy). Khởi tạo thành công EICE và thực hiện kết nối SSH an toàn vào máy chủ Private trực tiếp từ CLI/Console.
