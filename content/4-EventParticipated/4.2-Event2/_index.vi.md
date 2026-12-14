@@ -1,123 +1,60 @@
 ---
 title: "Event 2"
-date: 2024-01-01
+date: 2026-12-14
 weight: 1
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
 
-
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+# Bài thu hoạch “AWS re:Invent Watch and Build Party”
 
 ### Mục Đích Của Sự Kiện
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+- Giới thiệu công cụ Kiro và Kiro Creill, hướng dẫn người tham gia cách cài đặt và bắt đầu dùng ngay tại buổi gặp mặt.
+- Thực hành xây dựng một ứng dụng full-stack (gồm frontend, backend, API cơ bản và triển khai trên tài khoản AWS miễn phí) với mức tài nguyên giới hạn là 50 credit.
+- Kết nối và làm việc nhóm thông qua hình thức ghép đội (khuyến khích từ 2 người trở lên) để cùng nhau tham gia thử thách mini hackathon.
 
 ### Danh Sách Diễn Giả
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+- **Thịnh Nguyễn** - AWS Community Builder
+- **Danh Nghị** - AWS Community Builder
 
 ### Nội Dung Nổi Bật
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+#### Quy trình AI-DLC và khái niệm Harness
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+- Diễn giả so sánh quy trình làm phần mềm truyền thống (SDLC nhiều bước, cần nhiều nhân lực và tốn hàng tháng đến vài năm) với **AI-DLC (AI Development Life Cycle)** do AWS đề xuất giúp rút ngắn thời gian thực hiện. Trong mô hình này, AI lên kế hoạch hoặc chia nhỏ công việc, còn người dùng duyệt và phản hồi theo từng vòng lặp đến khi đạt kết quả.
+- Khái niệm **Harness** được giải thích đơn giản: model đóng vai trò như bộ não, còn harness là các công cụ và môi trường xung quanh giúp điều phối model làm việc hiệu quả hơn.
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+#### Các tính năng chính của Kiro và Kiro Creill
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+- Kiro tích hợp nhiều dòng model khác nhau (từ Claude, ChatGPT đến các model của Amazon) và cho phép người dùng điều khiển từ xa qua điện thoại kết nối với máy tính chạy ở nhà.
+- Người dùng có thể yêu cầu kết nối MCP (ví dụ đọc thiết kế từ Figma) ngay trong khung chat. Ngoài ra, mục cài đặt **Harness** hỗ trợ chuyển đổi linh hoạt sang công cụ khác (như Claude Code hoặc chạy model cục bộ) khi hết 50 credit mà không làm đứt quãng phiên làm việc.
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+#### Kirobot và cách xử lý vấn đề tràn ngữ cảnh (Context Window)
 
-#### Domain-Driven Design (DDD)
+- Khi trò chuyện quá lâu trong một phiên duy nhất, ngữ cảnh đạt ngưỡng (khoảng 70%) sẽ tự động bị nén lại, dễ làm sót thông tin cũ hoặc tốn nhiều token.
+- **Kirobot** hoạt động như một trợ lý cá nhân (PDA) hoặc quản lý dự án: tự động mở các phiên làm việc nhỏ tách biệt để xử lý từng đầu việc (như tìm kiếm thông tin, viết code, soạn bài đăng) mà không làm rối ngữ cảnh chính. Công cụ này còn có tính năng **Memory** để ghi nhớ thói quen và kinh nghiệm qua nhiều dự án.
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+#### Thử thách Mini Hackathon với 50 credit
 
-#### Event-Driven Architecture
-
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
-
-#### Amazon Q Developer
-
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+- Đề bài yêu cầu các đội tự chọn ý tưởng giải quyết một vấn đề thực tế và cân nhắc chiến thuật dùng model sao cho tiết kiệm trong giới hạn 50 credit.
+- Các đội nộp bài qua biểu mẫu gồm link GitHub và bài viết LinkedIn gắn hashtag của sự kiện trước giờ chốt.
 
 ### Những Gì Học Được
 
-#### Tư Duy Thiết Kế
-
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
-
-#### Kiến Trúc Kỹ Thuật
-
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
-
-#### Chiến Lược Hiện Đại Hóa
-
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
-
-### Ứng Dụng Vào Công Việc
-
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+- **Cách dùng AI làm trợ lý lập trình xuyên suốt**: Kể cả khi chưa rành về hạ tầng AWS, backend hay frontend, người dùng vẫn có thể tương tác qua Kiro để dựng ứng dụng hoàn chỉnh.
+- **Mẹo tiết kiệm token và giữ ngữ cảnh**: Thay vì dồn mọi câu hỏi vào một khung chat dài, việc tách phiên qua Kirobot giúp giữ luồng công việc gọn gàng và đỡ tốn tài nguyên hơn.
+- **Cách xoay xở khi hết hạn mức miễn phí**: Biết cách dùng tính năng chuyển đổi công cụ trong Harness để tiếp tục dự án trên các nền tảng khác mà không phải giải thích lại từ đầu.
 
 ### Trải nghiệm trong event
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
-
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
-
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
-
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
-
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
-
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+- Không khí buổi gặp mặt diễn ra khá sôi nổi: mọi người cùng cài đặt công cụ (dù mạng lúc đầu hơi chậm do nhiều người tải cùng lúc), sau đó ghép nhóm và bắt tay vào làm ngay tại chỗ.
+- Trong phần thi đấu, các đội đều tập trung trao đổi ý tưởng, chia việc cho AI chạy và gấp rút hoàn thiện repository GitHub cùng bài đăng LinkedIn cho kịp giờ nộp.
+- Sau khi chốt danh sách, ban tổ chức cho chạy trò chơi đua vịt ngẫu nhiên để trao quà trực tiếp (áo, bình nước, túi) theo số lượng thành viên từng đội và chụp ảnh lưu niệm.
 
 #### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+
+![AWS re:Invent Watch and Build Party](/images/4-EventParticipated/event2.jpg)
+

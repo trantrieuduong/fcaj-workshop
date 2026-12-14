@@ -1,124 +1,58 @@
 ---
 title: "Event 2"
-date: 2024-01-01
+date: 2026-12-14
 weight: 1
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-
-
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+# Summary Report: “AWS re:Invent Watch and Build Party”
 
 ### Event Objectives
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+- Introduce Kiro and Kiro Creill, guiding participants on how to install and start using them right at the meetup.
+- Practice building a full-stack application (including frontend, backend, basic APIs, and deployment on a free AWS account) within a resource limit of 50 credits.
+- Connect and collaborate through team pairing (encouraging teams of 2 or more) to participate together in a mini hackathon challenge.
 
 ### Speakers
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+- **Thinh Nguyen** - AWS Community Builder
+- **Danh Nghi** - AWS Community Builder
 
 ### Key Highlights
 
-#### Identifying the drawbacks of legacy application architecture
+#### AI-DLC Workflow and the Harness Concept
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+- The speakers compared the traditional software development lifecycle (multi-step SDLC requiring significant manpower and taking months to years) with **AI-DLC (AI Development Life Cycle)** proposed by AWS to shorten delivery time. In this model, AI plans or breaks down tasks, while users review and provide feedback across iterations until the desired outcome is reached.
+- The **Harness** concept was explained simply: the model acts as the brain, while the harness consists of the surrounding tools and environment that coordinate the model to work more effectively.
 
-#### Transitioning to modern application architecture – Microservices
+#### Key Features of Kiro and Kiro Creill
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+- Kiro integrates multiple model families (from Claude and ChatGPT to Amazon's models) and allows users to control it remotely via a mobile phone connected to a computer running at home.
+- Users can request MCP connections (for example, reading designs from Figma) directly in the chat window. Additionally, the **Harness** settings support seamlessly switching to other tools (such as Claude Code or running a local model) when the 50 credits run out without interrupting the working session.
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+#### Kirobot and Handling Context Window Overflow
 
-#### Domain-Driven Design (DDD)
+- When chatting for too long in a single session, once the context reaches a threshold (around 70%), it is automatically compressed, which can easily omit earlier information or consume excessive tokens.
+- **Kirobot** acts like a personal digital assistant (PDA) or project manager: it automatically opens separate smaller sessions to handle individual tasks (such as searching for information, writing code, or drafting posts) without cluttering the main context. It also includes a **Memory** feature to retain habits and experience across multiple projects.
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+#### Mini Hackathon Challenge with 50 Credits
 
-#### Event-Driven Architecture
-
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
-
-#### Amazon Q Developer
-
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
+- The challenge required teams to choose their own idea to solve a real-world problem and plan their model usage strategy carefully to stay within the 50-credit limit.
+- Teams submitted their work via a form containing a GitHub repository link and a LinkedIn post tagged with the event hashtags before the deadline.
 
 ### Key Takeaways
 
-#### Design Mindset
-
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
-
-#### Technical Architecture
-
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
-
-#### Modernization Strategy
-
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
-
-### Applying to Work
-
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
+- **Using AI as an end-to-end coding assistant**: Even without deep prior experience in AWS infrastructure, backend, or frontend, users can interact through Kiro to build a complete application.
+- **Tips for saving tokens and preserving context**: Instead of cramming every prompt into a single long chat, splitting tasks into separate sessions via Kirobot keeps the workflow clean and consumes fewer resources.
+- **Handling free-tier limits**: Learned how to use the tool-switching feature in Harness to continue a project on other platforms without having to re-explain everything from scratch.
 
 ### Event Experience
 
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
-
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
-
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
-
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
-
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
-
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
+- The meetup atmosphere was lively: everyone installed the tools together (even though the network was initially a bit slow due to many people downloading at once), then formed teams and started building right on the spot.
+- During the challenge, teams focused on brainstorming ideas, delegating tasks to AI, and rushing to finalize their GitHub repositories and LinkedIn posts before the submission cutoff.
+- After locking the submission list, the organizers ran a random duck-race game to give away prizes directly (t-shirts, water bottles, tote bags) based on each team's member count and took group photos.
 
 #### Some event photos
-*Add your event photos here*  
 
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+![AWS re:Invent Watch and Build Party](/images/4-EventParticipated/event2.jpg)
