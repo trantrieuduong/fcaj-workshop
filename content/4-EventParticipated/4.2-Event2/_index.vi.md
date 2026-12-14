@@ -18,7 +18,7 @@ pre: " <b> 4.2. </b> "
 ### Danh Sách Diễn Giả
 
 - **Thịnh Nguyễn** - AWS Community Builder
-- **Danh Nghị** - AWS Community Builder
+- **Nghị Danh** - AWS Community Builder
 
 ### Nội Dung Nổi Bật
 

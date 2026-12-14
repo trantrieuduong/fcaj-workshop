@@ -17,7 +17,7 @@ pre: " <b> 4.2. </b> "
 ### Speakers
 
 - **Thinh Nguyen** - AWS Community Builder
-- **Danh Nghi** - AWS Community Builder
+- **Nghi Danh** - AWS Community Builder
 
 ### Key Highlights
 
