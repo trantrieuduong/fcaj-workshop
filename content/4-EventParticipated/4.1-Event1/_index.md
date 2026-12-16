@@ -72,3 +72,7 @@ pre: " <b> 4.1. </b> "
 Attending the “The Thinking Behind Building the Bot” talkshow was a highly valuable tech experience that widened my perspective on building and operating next-generation intelligent AI systems.
 
 > Overall, the event not only demystified the technical engineering behind intelligent bots but also provided strong inspiration, helping software engineers reshape their personal career roadmaps in the era of AI Agents.
+
+#### Event photos
+
+![CMC GLOBAL x VIETAWS - THE THINKING BEHIND BUILDING THE BOT](/images/4-EventParticipated/event1.jpg)

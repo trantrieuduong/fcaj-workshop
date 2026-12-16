@@ -72,3 +72,7 @@ pre: " <b> 4.1. </b> "
 Tham gia talkshow “The Thinking Behind Building the Bot” là một trải nghiệm công nghệ rất giá trị, giúp tôi mở rộng tư duy về cách xây dựng và vận hành các hệ thống AI thông minh thế hệ mới. 
 
 > Tổng thể, sự kiện không chỉ giải mã bức tranh kỹ thuật phía sau những chú bot thông minh mà còn truyền cảm hứng mạnh mẽ, giúp các kỹ sư phần mềm định hình lại lộ trình phát triển bản thân trong kỷ nguyên AI Agent.
+
+#### Ảnh khi tham gia sự kiện
+
+![CMC GLOBAL x VIETAWS - THE THINKING BEHIND BUILDING THE BOT](/images/4-EventParticipated/event1.jpg)
