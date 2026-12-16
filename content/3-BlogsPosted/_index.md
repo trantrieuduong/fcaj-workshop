@@ -1,20 +1,21 @@
 ---
 title: "Blogs Posted"
-date: 2024-01-01
+date: 2026-12-16
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
 
+Below is a summary of the technical blog posts published by our team on [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) during the internship:
 
+### [Blog 1 - DYNAMODB SINGLE-TABLE DESIGN | How NoSQL Mindset Differs from RDS & Choosing Partition Key, Sort Key, and GSI](3.1-Blog1/)
+This post analyzes the difference in data modeling mindset between RDS and Amazon DynamoDB, guiding readers on starting from access patterns, applying Single-Table Design, choosing appropriate Partition Keys / Sort Keys, and using Global Secondary Indexes (GSI) effectively.
 
-This section will list and introduce the blogs you have posted to [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj). For example:
+### [Blog 2 - BUILDING A CONTEXTUAL CHATBOT WITH AMAZON BEDROCK KNOWLEDGE BASES](3.2-Blog2/)
+This post shares a serverless RAG chatbot solution on AWS using Amazon Bedrock Knowledge Bases combined with Amazon S3, AWS Lambda, Amazon API Gateway, and Amazon OpenSearch Serverless to answer questions from internal data with source citations.
 
-###  [Blog 1 - SESSION POLICIES IN AMAZON EKS POD IDENTITY](3.1-Blog1/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+### [Blog 3 - BEYOND RETRY: BUILDING A SELF-HEALING DATA RECONCILIATION PIPELINE FOR AWS SERVERLESS SYSTEMS](3.3-Blog3/)
+This post presents a data inconsistency scenario between Amazon S3 and Amazon DynamoDB where basic retries are insufficient, and proposes a 4-step Self-Healing Data Reconciliation Pipeline architecture (Detection, Classification, Recovery, Idempotency & Audit) on AWS Serverless.
 
-###  [Blog 2 - ...](3.2-Blog2/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
-
-###  [Blog 3 - ...](3.3-Blog3/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+### [Blog 4 - AWS Continuum - When AI Joins Code Security](3.4-Blog4/)
+This post introduces AWS Continuum, an automated AI-driven security service following a closed-loop workflow (Discover -> Prioritize -> Validate -> Remediate), along with its 5 core capabilities and Pay-as-you-go pricing model.
