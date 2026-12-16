@@ -1,16 +1,12 @@
 ---
 title: "Worklog"
-date: 2024-01-01
+date: 2026-12-16
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
 ---
 
-
-
-**On this page**, you will need to introduce your worklog. **How** did you complete it? How many weeks did you take to complete the program? **What** did you do in those weeks?
-
-Typically, and as a standard, a worklog is carried out over about 3 months (throughout the internship period) with weekly contents as follows:
+On this page, I summarize my entire worklog across the **10 weeks** of the internship (Monday to Friday each week), covering the first 7 weeks of studying and practicing core AWS hands-on labs and the final 3 weeks of collaborating with the team to design, test, and finalize the **AI SpeakApp** workshop:
 
 **Week 1:** [Getting familiar with AWS, IAM & MFA security, cost optimization with AWS Budgets, and Well-Architected Framework](1.1-week1/)
 
@@ -26,8 +22,8 @@ Typically, and as a standard, a worklog is carried out over about 3 months (thro
 
 **Week 7:** [AWS databases, Amazon RDS deployment, schema conversion with AWS SCT, and data migration with AWS DMS](1.7-week7/)
 
-**Week 8:** [Doing task H...](1.8-week8/)
+**Week 8:** [Kicking off the AI SpeakApp workshop, splitting team roles, and researching technical specifications and limits of core AWS services](1.8-week8/)
 
-**Week 9:** [Doing task I...](1.9-week9/)
+**Week 9:** [Designing data flows, storage, security controls, AWS Pricing Calculator cost estimation (100 MAU), and UI test scenarios](1.9-week9/)
 
-**Week 10:** [Doing task L...](1.10-week10/)
+**Week 10:** [User-experience UI testing on AI SpeakApp, writing Security, Cost Optimization, Well-Architected Framework, Conclusion sections, and finalizing the report](1.10-week10/)

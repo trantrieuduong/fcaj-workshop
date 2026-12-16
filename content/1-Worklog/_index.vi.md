@@ -1,17 +1,12 @@
 ---
 title: "Nhật ký công việc"
-date: 2024-01-01
+date: 2026-12-16
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
 ---
 
-
-
-**Trong trang này** bạn sẽ cần giới thiệu worklog của bạn **như thế nào**? Bạn hoàn thành chương trình trong vòng **bao nhiêu tuần**? Bạn **đã làm gì** trong các tuần đó?
-
-
-Thông thường và cũng là tiêu chuẩn, một worklog được thực hiện trong khoảng 3 tháng (trong suốt thời gian thực tập) với nội dung các tuần như sau:
+Trong trang này, tôi tổng hợp toàn bộ nhật ký công việc trong suốt **10 tuần** thực tập (mỗi tuần làm việc từ Thứ 2 đến Thứ 6), bao gồm 7 tuần đầu học tập, thực hành các bài lab dịch vụ cốt lõi trên AWS và 3 tuần cuối phối hợp nhóm thiết kế, kiểm thử và hoàn thiện workshop **AI SpeakApp**:
 
 **Tuần 1:** [Làm quen với AWS, bảo mật IAM & MFA, tối ưu chi phí với AWS Budgets và Well-Architected Framework](1.1-week1/)
 
@@ -27,8 +22,8 @@ Thông thường và cũng là tiêu chuẩn, một worklog được thực hi�
 
 **Tuần 7:** [Cơ sở dữ liệu trên AWS, triển khai Amazon RDS, chuyển đổi schema với AWS SCT và di chuyển dữ liệu bằng AWS DMS](1.7-week7/)
 
-**Tuần 8:** [Làm công việc H...](1.8-week8/)
+**Tuần 8:** [Khởi động workshop AI SpeakApp, phân chia vai trò nhóm và nghiên cứu thông số, giới hạn kỹ thuật các dịch vụ AWS cốt lõi](1.8-week8/)
 
-**Tuần 9:** [Làm công việc I...](1.9-week9/)
+**Tuần 9:** [Thiết kế luồng dữ liệu, cơ chế lưu trữ, bảo mật, ước tính chi phí AWS Pricing Calculator (100 MAU) và lập kịch bản kiểm thử giao diện](1.9-week9/)
 
-**Tuần 10:** [Làm công việc L...](1.10-week10/)
+**Tuần 10:** [Kiểm thử trải nghiệm người dùng trên giao diện AI SpeakApp, viết phần Bảo mật, Tối ưu chi phí, Well-Architected Framework, Kết luận và hoàn thiện báo cáo](1.10-week10/)
