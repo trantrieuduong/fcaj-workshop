@@ -8,6 +8,8 @@ pre: " <b> 3.4. </b> "
 
 # AWS Continuum - Khi AI tham gia bảo mật code
 
+**Tác giả:** [Võ Lê Khánh Duy](https://www.facebook.com/volekhanhduy/)
+
 Trong thời đại phát triển của AI Coding Agent, tốc độ phát triển phần mềm đang ngày càng tăng vọt. Tuy nhiên, ở chiều ngược lại, AI cũng giúp kẻ tấn công tìm kiếm và khai thác lỗ hổng nhanh hơn. Vậy, làm thế nào để tốc độ bảo mật theo kịp tốc độ phát triển phần mềm?
 
 AWS Continuum là một trong những câu trả lời của AWS cho bài toán này.

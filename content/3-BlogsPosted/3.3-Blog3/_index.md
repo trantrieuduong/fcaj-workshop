@@ -8,6 +8,8 @@ pre: " <b> 3.3. </b> "
 
 # BEYOND RETRY: BUILDING A SELF-HEALING DATA RECONCILIATION PIPELINE FOR AWS SERVERLESS SYSTEMS
 
+**Author:** [Nguyen Tan Thanh](https://www.facebook.com/tan.thanh.302451/)
+
 The audio file was clearly uploaded to Amazon S3 successfully, so why is the application still stuck in the "processing" state?
 
 This is a scenario that can occur in Serverless systems spanning multiple AWS services. An operation may succeed in one service but fail in another, leaving data states inconsistent across components.

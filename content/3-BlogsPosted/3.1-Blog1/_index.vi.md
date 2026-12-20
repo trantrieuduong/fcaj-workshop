@@ -8,6 +8,8 @@ pre: " <b> 3.1. </b> "
 
 # DYNAMODB SINGLE-TABLE DESIGN | Tư duy NoSQL khác gì RDS? Cách chọn Partition Key, Sort Key và GSI
 
+**Tác giả:** [Trần Triều Dương](https://www.facebook.com/trantrieuduong.ttd/)
+
 ### VẤN ĐỀ
 
 Nhiều bạn chuyển từ RDS sang DynamoDB bằng cách “mang nguyên ERD sang”: 3 bảng `customers`, `orders`, `order_items` rồi tự ghép bằng code. Kết quả: xem 1 đơn hàng phải gọi 3 request, thêm tính năng lại phải Scan cả bảng, hóa đơn tăng theo.

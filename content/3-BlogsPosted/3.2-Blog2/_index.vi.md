@@ -8,6 +8,8 @@ pre: " <b> 3.2. </b> "
 
 # XÂY DỰNG CHATBOT CÓ NGỮ CẢNH VỚI AMAZON BEDROCK KNOWLEDGE BASES
 
+**Tác giả:** [Văn Phú Hiền](https://www.facebook.com/profile.php?id=100038574930966)
+
 Chatbot chỉ trả lời câu hỏi cơ bản thì giá trị khá hạn chế. Để thực sự hữu ích, chatbot cần trả lời dựa trên dữ liệu nội bộ của doanh nghiệp. Trong bài viết này sẽ tổng hợp và chia sẻ giải pháp xây dựng chatbot bằng Amazon Bedrock Knowledge Bases.
 
 ### 1. RAG VÀ THÁCH THỨC KHI TỰ XÂY DỰNG

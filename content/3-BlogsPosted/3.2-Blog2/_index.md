@@ -8,6 +8,8 @@ pre: " <b> 3.2. </b> "
 
 # BUILDING A CONTEXTUAL CHATBOT WITH AMAZON BEDROCK KNOWLEDGE BASES
 
+**Author:** [Van Phu Hien](https://www.facebook.com/profile.php?id=100038574930966)
+
 A chatbot that only answers basic questions offers limited value. To be truly useful, a chatbot needs to respond based on an organization's internal data. This post summarizes and shares a solution for building a contextual chatbot using Amazon Bedrock Knowledge Bases.
 
 ### 1. RAG AND THE CHALLENGES OF BUILDING IT YOURSELF

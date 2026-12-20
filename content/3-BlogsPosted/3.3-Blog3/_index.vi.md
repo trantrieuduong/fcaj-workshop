@@ -8,6 +8,8 @@ pre: " <b> 3.3. </b> "
 
 # KHÔNG CHỈ DỪNG LẠI Ở RETRY: XÂY DỰNG SELF-HEALING DATA RECONCILIATION PIPELINE CHO HỆ THỐNG AWS SERVERLESS
 
+**Tác giả:** [Nguyễn Tấn Thành](https://www.facebook.com/tan.thanh.302451/)
+
 File audio rõ ràng đã upload thành công lên Amazon S3, nhưng tại sao ứng dụng vẫn kẹt mãi ở trạng thái "đang xử lý"?
 
 Đây là một tình huống có thể xảy ra trong các hệ thống Serverless sử dụng nhiều dịch vụ AWS. Một thao tác có thể thành công ở dịch vụ này nhưng thất bại ở dịch vụ khác, khiến trạng thái dữ liệu giữa các thành phần không còn đồng nhất.

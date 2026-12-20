@@ -8,6 +8,8 @@ pre: " <b> 3.1. </b> "
 
 # DYNAMODB SINGLE-TABLE DESIGN | How NoSQL Mindset Differs from RDS & Choosing Partition Key, Sort Key, and GSI
 
+**Author:** [Tran Trieu Duong](https://www.facebook.com/trantrieuduong.ttd/)
+
 ### THE PROBLEM
 
 Many developers migrate from RDS to DynamoDB by "bringing the exact ERD over": 3 tables (`customers`, `orders`, `order_items`) and joining them manually in application code. As a result, viewing a single order requires 3 requests, adding new features forces full table Scans, and the AWS bill keeps rising.

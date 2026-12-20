@@ -8,6 +8,8 @@ pre: " <b> 3.4. </b> "
 
 # AWS Continuum - When AI Joins Code Security
 
+**Author:** [Vo Le Khanh Duy](https://www.facebook.com/volekhanhduy/)
+
 In the era of AI Coding Agents, software development speed is accelerating rapidly. On the flip side, AI also helps attackers discover and exploit vulnerabilities faster. So how can security keep pace with software development?
 
 AWS Continuum is one of AWS's answers to this challenge.
