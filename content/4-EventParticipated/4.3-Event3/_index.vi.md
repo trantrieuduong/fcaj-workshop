@@ -9,6 +9,10 @@ pre: " <b> 4.3. </b> "
 
 # Bài thu hoạch “Meet Up: CLOUD MASTERY x FCAJ (12/12)”
 
+&emsp;**Thời gian:** 09:00 ngày 12/12/2026  
+&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh  
+&emsp;**Vai trò trong sự kiện:** Người tham dự
+
 ### Mục Đích Của Sự Kiện
 
 - Bổ sung kiến thức và kỹ năng thực tế về vận hành hệ thống đám mây (CloudOps).

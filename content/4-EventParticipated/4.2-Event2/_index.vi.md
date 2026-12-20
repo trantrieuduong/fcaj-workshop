@@ -9,6 +9,10 @@ pre: " <b> 4.2. </b> "
 
 # Bài thu hoạch “AWS re:Invent Watch and Build Party”
 
+&emsp;**Thời gian:** 09:00 ngày 05/12/2026  
+&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh  
+&emsp;**Vai trò trong sự kiện:** Người tham dự
+
 ### Mục Đích Của Sự Kiện
 
 - Giới thiệu công cụ Kiro và Kiro Crew, hướng dẫn người tham gia cách cài đặt và bắt đầu dùng ngay tại buổi gặp mặt.

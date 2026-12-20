@@ -9,6 +9,10 @@ pre: " <b> 4.3. </b> "
 
 # Summary Report: “Meet Up: CLOUD MASTERY x FCAJ (12/12)”
 
+&emsp;**Date & Time:** 09:00, December 12, 2026  
+&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
+&emsp;**Role:** Attendee
+
 ### Event Objectives
 
 - Supplement practical knowledge and skills in cloud system operations (CloudOps).

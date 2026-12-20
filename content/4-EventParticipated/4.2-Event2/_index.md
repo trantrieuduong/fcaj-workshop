@@ -9,6 +9,10 @@ pre: " <b> 4.2. </b> "
 
 # Summary Report: “AWS re:Invent Watch and Build Party”
 
+&emsp;**Date & Time:** 09:00, December 5, 2026  
+&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
+&emsp;**Role:** Attendee
+
 ### Event Objectives
 
 - Introduce Kiro and Kiro Crew, guiding participants on how to install and start using them right at the meetup.

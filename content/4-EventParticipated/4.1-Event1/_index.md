@@ -9,6 +9,10 @@ pre: " <b> 4.1. </b> "
 
 # Summary Report: “CMC GLOBAL x VIETAWS - THE THINKING BEHIND BUILDING THE BOT”
 
+&emsp;**Date & Time:** 09:00, September 26, 2026  
+&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
+&emsp;**Role:** Attendee
+
 ### Event Purpose
 
 - Share deep technical knowledge on AI Agents.
