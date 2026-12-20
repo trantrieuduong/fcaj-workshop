@@ -11,7 +11,7 @@ pre: " <b> 4.2. </b> "
 
 ### Event Objectives
 
-- Introduce Kiro and Kiro Creill, guiding participants on how to install and start using them right at the meetup.
+- Introduce Kiro and Kiro Crew, guiding participants on how to install and start using them right at the meetup.
 - Practice building a full-stack application (including frontend, backend, basic APIs, and deployment on a free AWS account) within a resource limit of 50 credits.
 - Connect and collaborate through team pairing (encouraging teams of 2 or more) to participate together in a mini hackathon challenge.
 
@@ -27,7 +27,7 @@ pre: " <b> 4.2. </b> "
 - The speakers compared the traditional software development lifecycle (multi-step SDLC requiring significant manpower and taking months to years) with **AI-DLC (AI Development Life Cycle)** proposed by AWS to shorten delivery time. In this model, AI plans or breaks down tasks, while users review and provide feedback across iterations until the desired outcome is reached.
 - The **Harness** concept was explained simply: the model acts as the brain, while the harness consists of the surrounding tools and environment that coordinate the model to work more effectively.
 
-#### Key Features of Kiro and Kiro Creill
+#### Key Features of Kiro and Kiro Crew
 
 - Kiro integrates multiple model families (from Claude and ChatGPT to Amazon's models) and allows users to control it remotely via a mobile phone connected to a computer running at home.
 - Users can request MCP connections (for example, reading designs from Figma) directly in the chat window. Additionally, the **Harness** settings support seamlessly switching to other tools (such as Claude Code or running a local model) when the 50 credits run out without interrupting the working session.

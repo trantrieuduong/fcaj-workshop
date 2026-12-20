@@ -11,7 +11,7 @@ pre: " <b> 4.2. </b> "
 
 ### Mục Đích Của Sự Kiện
 
-- Giới thiệu công cụ Kiro và Kiro Creill, hướng dẫn người tham gia cách cài đặt và bắt đầu dùng ngay tại buổi gặp mặt.
+- Giới thiệu công cụ Kiro và Kiro Crew, hướng dẫn người tham gia cách cài đặt và bắt đầu dùng ngay tại buổi gặp mặt.
 - Thực hành xây dựng một ứng dụng full-stack (gồm frontend, backend, API cơ bản và triển khai trên tài khoản AWS miễn phí) với mức tài nguyên giới hạn là 50 credit.
 - Kết nối và làm việc nhóm thông qua hình thức ghép đội (khuyến khích từ 2 người trở lên) để cùng nhau tham gia thử thách mini hackathon.
 
@@ -27,7 +27,7 @@ pre: " <b> 4.2. </b> "
 - Diễn giả so sánh quy trình làm phần mềm truyền thống (SDLC nhiều bước, cần nhiều nhân lực và tốn hàng tháng đến vài năm) với **AI-DLC (AI Development Life Cycle)** do AWS đề xuất giúp rút ngắn thời gian thực hiện. Trong mô hình này, AI lên kế hoạch hoặc chia nhỏ công việc, còn người dùng duyệt và phản hồi theo từng vòng lặp đến khi đạt kết quả.
 - Khái niệm **Harness** được giải thích đơn giản: model đóng vai trò như bộ não, còn harness là các công cụ và môi trường xung quanh giúp điều phối model làm việc hiệu quả hơn.
 
-#### Các tính năng chính của Kiro và Kiro Creill
+#### Các tính năng chính của Kiro và Kiro Crew
 
 - Kiro tích hợp nhiều dòng model khác nhau (từ Claude, ChatGPT đến các model của Amazon) và cho phép người dùng điều khiển từ xa qua điện thoại kết nối với máy tính chạy ở nhà.
 - Người dùng có thể yêu cầu kết nối MCP (ví dụ đọc thiết kế từ Figma) ngay trong khung chat. Ngoài ra, mục cài đặt **Harness** hỗ trợ chuyển đổi linh hoạt sang công cụ khác (như Claude Code hoặc chạy model cục bộ) khi hết 50 credit mà không làm đứt quãng phiên làm việc.
