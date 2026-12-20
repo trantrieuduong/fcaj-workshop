@@ -182,7 +182,7 @@ SONIC_TIMEOUT_SECONDS=22
 
 #### 5.1.5.5. Paste code and deploy
 
-Download sample source code: [lambda_worker_hoan_chinh.py](/source-code/lambda_worker_hoan_chinh.py)
+Download sample source code: [lambda_worker_hoan_chinh.py](/source-code/backend/lambda_worker_hoan_chinh.py)
 
 ##### Step 1: Deploy
 

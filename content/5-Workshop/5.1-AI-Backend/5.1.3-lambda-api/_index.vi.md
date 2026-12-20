@@ -188,7 +188,7 @@ VOICE_SESSIONS_TABLE=VoiceSessions
 
 #### 5.1.3.5. Dán code và deploy
 
-Tải mã nguồn mẫu: [lambda_api_hoan_chinh.py](/source-code/lambda_api_hoan_chinh.py)
+Tải mã nguồn mẫu: [lambda_api_hoan_chinh.py](/source-code/backend/lambda_api_hoan_chinh.py)
 
 ##### Bước 1: Deploy
 

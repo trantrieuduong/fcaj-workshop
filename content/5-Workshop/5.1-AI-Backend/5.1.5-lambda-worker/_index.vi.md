@@ -182,7 +182,7 @@ SONIC_TIMEOUT_SECONDS=22
 
 #### 5.1.5.5. Dán code và deploy
 
-Tải mã nguồn mẫu: [lambda_worker_hoan_chinh.py](/source-code/lambda_worker_hoan_chinh.py)
+Tải mã nguồn mẫu: [lambda_worker_hoan_chinh.py](/source-code/backend/lambda_worker_hoan_chinh.py)
 
 ##### Bước 1: Deploy
 

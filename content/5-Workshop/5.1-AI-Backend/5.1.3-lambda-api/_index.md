@@ -188,7 +188,7 @@ VOICE_SESSIONS_TABLE=VoiceSessions
 
 #### 5.1.3.5. Paste code and deploy
 
-Download sample source code: [lambda_api_hoan_chinh.py](/source-code/lambda_api_hoan_chinh.py)
+Download sample source code: [lambda_api_hoan_chinh.py](/source-code/backend/lambda_api_hoan_chinh.py)
 
 ##### Step 1: Deploy
 
